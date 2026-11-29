@@ -23,11 +23,13 @@ As the StarCraft II effect looks were (docs/adr/0007):
 1. **Filmed.** Each model was loaded into StarCraft II and played by sc2-adjutant's effect tour, attached to a Marine on plain dark ground. The tour recorded the game window and took stills part way through its Birth, Stand and Death, after the Marine slid sideways, and half a second after the effect was destroyed outright.
 2. **Described.** One contact sheet per effect (the fullest frame whole, the recording's frames where most changed and the stills) went to an agent, 25 effects to an agent, with a fixed brief. The agent wrote what it saw, never a hero's, ability's, place's or game's name, even where the path has one.
 
-So a look says how the effect draws **in StarCraft II**. These models were made for Heroes of the Storm's engine, and 89 of them draw wrongly in StarCraft II (black or white squares, a flat card, a mesh without its texture); their `problems` say so. 340 showed nothing in any frame: their kind is `nothing`, and their look is a guess from the path, at low confidence.
+388 missiles and ribbon models were filmed and described again, because a trail forms only at speed: the Marine was moved at 10 cells a second for 2 seconds, and each sheet also had frames of that move. Five of them kept their first look: four missiles are hidden inside the Marine in the new recording, and one recording missed its effect. Their `problems` say so. A few were too short to move, and their `problems` say that.
+
+So a look says how the effect draws **in StarCraft II**. These models were made for Heroes of the Storm's engine, and 133 of them may draw wrongly in StarCraft II (black or white squares, a flat card, a mesh without its texture); their `problems` say so. 319 showed nothing in any frame: their kind is `nothing`, and their look is a guess from the path, at low confidence.
 
 Two effects have no look, because they were never filmed: `Storm_FX_MalGanis_Base_Death` crashes the game, and `Storm_Effect_Arthas_Base_FrostStrike_Impact` has no footage.
 
-Kinds: 842 burst, 422 aura, 410 ground, 340 nothing, 226 projectile, 178 object, 134 glow, 84 beam, 36 trail. Confidence: 1,052 high, 1,002 medium, 618 low.
+Kinds: 856 burst, 404 aura, 401 ground, 319 nothing, 264 projectile, 165 object, 121 glow, 88 beam, 54 trail. Confidence: 1,227 high, 892 medium, 553 low.
 
 ## What ships
 
