@@ -1,5 +1,13 @@
 # @team-antioch/sc2-effect-finder
 
+## 0.6.1
+
+### Patch Changes
+
+- Updated dependencies [6474e60]
+  - @team-antioch/sc2-asset-catalog@0.6.1
+  - @team-antioch/sc2-finder-kit@0.6.1
+
 ## 0.6.0
 
 ### Patch Changes
