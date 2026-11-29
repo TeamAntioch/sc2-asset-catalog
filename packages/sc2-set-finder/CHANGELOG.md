@@ -1,5 +1,12 @@
 # @team-antioch/sc2-set-finder
 
+## 0.6.2
+
+### Patch Changes
+
+- @team-antioch/sc2-asset-catalog@0.6.2
+- @team-antioch/sc2-finder-kit@0.6.2
+
 ## 0.6.1
 
 ### Patch Changes
