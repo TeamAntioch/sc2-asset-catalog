@@ -9639,9 +9639,7 @@
         "fire pellet"
       ],
       "confidence": "medium",
-      "problems": [
-        "described from an earlier recording: in the fast-move one it is hidden inside the Marine"
-      ]
+      "problems": []
     },
     "Assets/Effects/Storm_Effect_Raynor_Base_AdrenalineRush/Storm_Effect_Raynor_Base_AdrenalineRush.m3": {
       "kind": "nothing",
@@ -11113,8 +11111,7 @@
       "confidence": "low",
       "problems": [
         "too small to make out",
-        "may draw wrongly in StarCraft II: plain untextured pale ball",
-        "described from an earlier recording: in the fast-move one it is hidden inside the Marine"
+        "may draw wrongly in StarCraft II: plain untextured pale ball"
       ]
     },
     "Assets/Effects/Storm_Effect_Stitches_Base_Devour_Impact/Storm_Effect_Stitches_Base_Devour_Impact.m3": {
@@ -13412,8 +13409,7 @@
       ],
       "confidence": "high",
       "problems": [
-        "not visible in the moving tile",
-        "described from an earlier recording: in the fast-move one it is hidden inside the Marine"
+        "not visible in the moving tile"
       ]
     },
     "Assets/Effects/Storm_Effect_Tyrael_Base_ArchangelsWrath/Storm_Effect_Tyrael_Base_ArchangelsWrath.m3": {
@@ -16777,8 +16773,7 @@
       ],
       "confidence": "high",
       "problems": [
-        "may draw wrongly in StarCraft II: a pale vertical band hangs at the start of the ribbon, and the spindle is a flat colour",
-        "the stills were taken a step late, so the one named moving is after it was destroyed"
+        "may draw wrongly in StarCraft II: a pale vertical band hangs at the start of the ribbon, and the spindle is a flat colour"
       ]
     },
     "Assets/Effects/Storm_Effect_Zeratul_Base_Blink_In/Storm_Effect_Zeratul_Base_Blink_In.m3": {
@@ -41688,8 +41683,7 @@
       ],
       "confidence": "medium",
       "problems": [
-        "faint",
-        "described from an earlier recording: the fast-move one missed it"
+        "faint"
       ]
     },
     "Assets/Effects/Storm_FX_Guldan_Base_DemonicCircle_Impact/Storm_FX_Guldan_Base_DemonicCircle_Impact.m3": {
@@ -75379,8 +75373,7 @@
       ],
       "confidence": "medium",
       "problems": [
-        "only a small light shows",
-        "described from an earlier recording: in the fast-move one it is hidden inside the Marine"
+        "only a small light shows"
       ]
     }
   }
