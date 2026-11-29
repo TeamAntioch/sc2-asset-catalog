@@ -6001,9 +6001,9 @@
     ]
   },
   "ColonistShipAbandonedAngled": {
-    "look": "dark Terran colony ship with red stripe, landed on its side",
+    "look": "derelict dark metal colony ship, hull plates torn; one variation level, one smoking and tilted nose-down on a mound",
     "kind": "built",
-    "size": "medium",
+    "size": "large",
     "role": "structure",
     "story": [
       "terran",
@@ -10326,7 +10326,7 @@
     ]
   },
   "Holo_XelNaga": {
-    "look": "giant Xel'Naga hologram (draws nothing in a still render)",
+    "look": "giant translucent teal hologram of a Xel'Naga, domed head trailing long spines and tentacles",
     "kind": "built",
     "size": "huge",
     "role": "effect",
@@ -18316,9 +18316,9 @@
     ]
   },
   "Purifier_Screens": {
-    "look": "flat gold-framed holographic screen panel",
+    "look": "wide orange holographic display screens with gauges, graphs and wireframes; four outlines",
     "kind": "built",
-    "size": "medium",
+    "size": "large",
     "role": "prop",
     "story": [
       "protoss",
@@ -31234,10 +31234,10 @@
     ]
   },
   "XelNaga_Temple_Small": {
-    "look": "small dark Xel'Naga stone with teal crystal slabs",
+    "look": "dark carved Xel'Naga stonework with glowing teal crystal; variations from towering spires and an altar to pillars, stands and a small crystal",
     "kind": "built",
-    "size": "small",
-    "role": "prop",
+    "size": "large",
+    "role": "structure",
     "story": [
       "xel-naga",
       "temple"
@@ -31247,10 +31247,10 @@
     ]
   },
   "XelNaga_Temple_Small_Destroyed": {
-    "look": "broken dark Xel'Naga stone and teal crystal shards scattered",
+    "look": "broken dark Xel'Naga spires, pillars and stands with teal crystal shards; variations from large collapsed spires to small rubble",
     "kind": "built",
-    "size": "small",
-    "role": "clutter",
+    "size": "large",
+    "role": "structure",
     "story": [
       "xel-naga",
       "temple",
@@ -32663,7 +32663,7 @@
     ]
   },
   "ZhakulDasTemple": {
-    "look": "dark Xel'Naga temple of curved arches around a blue glow",
+    "look": "dark Xel'Naga temple of curved arches around a pale teal glow, a green energy beam rising from its top",
     "kind": "built",
     "size": "large",
     "role": "structure",
