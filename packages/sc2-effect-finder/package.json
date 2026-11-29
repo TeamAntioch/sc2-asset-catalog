@@ -1,6 +1,6 @@
 {
   "name": "@team-antioch/sc2-effect-finder",
-  "version": "0.6.1",
+  "version": "0.6.2",
   "description": "Ask for a StarCraft II effect model in plain words (a purple psionic blast, a blue shield shimmer, burning ground) and get the game's effects that fit: the effect looks narrowed with a keyword search and a local embeddings model, then ranked by Jev.",
   "keywords": [
     "starcraft",
