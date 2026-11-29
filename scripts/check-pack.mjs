@@ -6,7 +6,7 @@
 //   node scripts/check-pack.mjs [--list]
 
 import { execFileSync } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -18,13 +18,12 @@ const list = process.argv.includes("--list");
 
 let failed = false;
 for (const folder of ["sc2-asset-catalog", "sc2-finder-kit", "sc2-doodad-finder", "sc2-music-finder", "sc2-set-finder", "sc2-effect-finder", "sc2-hots-effects"]) {
-  const output = JSON.parse(execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: path.join(ROOT, "packages", folder), encoding: "utf8", shell: process.platform === "win32", stdio: ["ignore", "pipe", "ignore"] }));
-  // npm gives a list of packed packages, or (some versions, in a workspace) an object of them by name.
-  const packed = Array.isArray(output) ? output[0] : Object.values(output)[0];
+  const packed = JSON.parse(execFileSync("pnpm", ["pack", "--dry-run", "--json"], { cwd: path.join(ROOT, "packages", folder), encoding: "utf8", shell: process.platform === "win32", stdio: ["ignore", "pipe", "ignore"] }));
   const pkg = packed.name;
   const files = packed.files.map((file) => file.path);
+  const size = files.reduce((sum, file) => sum + statSync(path.join(ROOT, "packages", folder, file)).size, 0);
   const bad = files.filter((file) => FORBIDDEN.some((pattern) => pattern.test(file)));
-  console.log(`${pkg}@${packed.version}: ${files.length} files, ${packed.size} bytes packed, ${packed.unpackedSize} unpacked`);
+  console.log(`${pkg}@${packed.version}: ${files.length} files, ${size} bytes unpacked`);
   if (list) for (const file of files) console.log(`  ${file}`);
   if (bad.length) {
     failed = true;

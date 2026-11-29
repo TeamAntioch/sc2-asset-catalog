@@ -7,7 +7,7 @@
 // when the narrowing's p95 is over 50 ms, a warm start is over 3 s, an ask names an effect the cards
 // don't have, or a Jev call fails.
 //
-//   npm run test-effect-asks -- [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]
+//   pnpm run test-effect-asks [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]
 //
 // An ask's expected effects are the models' paths. Jev's calls are live, made only when this is run
 // by hand, never by the test suite or CI; each sends an ask and its 30 candidates' cards, and they
@@ -32,7 +32,7 @@ import { type EffectCard, effectCards } from "../cards.ts";
 import { type EffectFinder, effectVectorCacheFile, openEffectFinder } from "../finder.ts";
 import { JEV_WORDING } from "../wording.ts";
 
-const USAGE = "Usage: npm run test-effect-asks -- [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]";
+const USAGE = "Usage: pnpm run test-effect-asks [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]";
 
 /** The repo's test asks, from a checkout: packages/sc2-effect-finder/{src,dist}/cli/ to the top. */
 const REPO_TEST_ASKS = fileURLToPath(new URL("../../../../test-effect-asks.json", import.meta.url));

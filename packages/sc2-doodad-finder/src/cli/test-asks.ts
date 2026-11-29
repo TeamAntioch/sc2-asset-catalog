@@ -6,7 +6,7 @@
 // timings and the estimated spend. It fails when the narrowing's p95 is over 50 ms, a warm start
 // over 3 s, Jev's p50 over 300 ms or its p95 over 800 ms, or a call fails.
 //
-//   npm run test-asks -- [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--translate] [--detect jev|vocabulary|none] [--translator-model <id>] [--budget dollars] [--json]
+//   pnpm run test-asks [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--translate] [--detect jev|vocabulary|none] [--translator-model <id>] [--budget dollars] [--json]
 //
 // Jev's are live calls, made only when this is run by hand, never by the test suite or CI: each
 // sends an ask (with its object and tags) and its candidates' cards. They stop before the
@@ -37,7 +37,7 @@ import { ensureCatalog, stockSources } from "../stock-sources.ts";
 import { isMainModule } from "./is-main.ts";
 import { addHits, FIRST_CALL_GUESS, formatHits, type Hits, hits, type NarrowingCase, NARROWING_P95_MS, percentile, readTestAsks, TICK_LOG_FILE, TOP_RANKED, tickLogCases, topHits, WARM_START_MS, warmStartMs } from "../test-asks.ts";
 
-const USAGE = "Usage: npm run test-asks -- [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--translate] [--detect jev|vocabulary|none] [--budget dollars] [--json]";
+const USAGE = "Usage: pnpm run test-asks [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--translate] [--detect jev|vocabulary|none] [--budget dollars] [--json]";
 
 /** The repo's test asks, from a checkout: packages/sc2-doodad-finder/{src,dist}/cli/ to the top. */
 const REPO_TEST_ASKS = fileURLToPath(new URL("../../../../test-asks.json", import.meta.url));

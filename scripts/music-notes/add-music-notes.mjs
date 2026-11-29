@@ -92,7 +92,7 @@ try {
   parseMusicNotes(readFileSync(notesFile, "utf8"), path.basename(notesFile));
   console.log("Checked against the notes schema.");
 } catch (error) {
-  if (error?.code === "ERR_MODULE_NOT_FOUND") console.log("Not checked against the schema: run `npm run build` and `npm test` to do it.");
+  if (error?.code === "ERR_MODULE_NOT_FOUND") console.log("Not checked against the schema: run `pnpm run build` and `pnpm test` to do it.");
   else throw error;
 }
 console.log(`${added.length} notes added, ${replaced.length} replaced, ${skipped.known.length} already had one -> ${notesFile}`);

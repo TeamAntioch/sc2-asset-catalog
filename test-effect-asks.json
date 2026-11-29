@@ -1,5 +1,5 @@
 {
-  "about": "Asks the effect test command runs (npm run test-effect-asks): each ask with the effects it should find, best first, by the model's path. They are effects a mapper could want on an actor, in plain words, and their expected effects were chosen from the shipped looks (packages/sc2-asset-catalog/data/effect-looks.json), then checked against the gallery's pictures; they stay reviewed: false until the author has checked them too. Asks never name a map, campaign, character or story.",
+  "about": "Asks the effect test command runs (pnpm run test-effect-asks): each ask with the effects it should find, best first, by the model's path. They are effects a mapper could want on an actor, in plain words, and their expected effects were chosen from the shipped looks (packages/sc2-asset-catalog/data/effect-looks.json), then checked against the gallery's pictures; they stay reviewed: false until the author has checked them too. Asks never name a map, campaign, character or story.",
   "asks": [
     {
       "ask": "a purple psionic blast hitting the target",

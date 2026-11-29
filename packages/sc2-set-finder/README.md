@@ -68,6 +68,6 @@ An answer has the set's id, name, kind, look, facets, what it could stand in for
 
 ## Testing it
 
-`npm run test-set-asks` in the repo runs the narrowing on `test-set-asks.json` (places to set a scene, each with the sets it should find) with the real model, and reports the hit rate, how many expected sets are in the first three and how fast. With a key it has Jev rank each ask too, which costs about a cent in all; `--no-rank` makes no calls.
+`pnpm run test-set-asks` in the repo runs the narrowing on `test-set-asks.json` (places to set a scene, each with the sets it should find) with the real model, and reports the hit rate, how many expected sets are in the first three and how fast. With a key it has Jev rank each ask too, which costs about a cent in all; `--no-rank` makes no calls.
 
 Not affiliated with or endorsed by Blizzard Entertainment. MIT License; the looks it reads are CC BY 4.0.

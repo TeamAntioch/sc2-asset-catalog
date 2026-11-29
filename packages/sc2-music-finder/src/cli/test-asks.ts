@@ -7,7 +7,7 @@
 // estimated spend. It fails when the narrowing's p95 is over 50 ms, a warm start is over 3 s, or a
 // Jev call fails.
 //
-//   npm run test-music-asks -- [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]
+//   pnpm run test-music-asks [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]
 //
 // An ask's expected tracks are music files by base name (`P07CinePart02`, in any case), or card
 // ids: the game's ids shift between patches and several ids can play one file, so a track counts as
@@ -36,7 +36,7 @@ import { keySourceText, openRanker } from "../credentials.ts";
 import { type Finder, musicVectorCacheFile, openFinder } from "../finder.ts";
 import { ensureMusic, stockSources } from "../sources.ts";
 
-const USAGE = "Usage: npm run test-music-asks -- [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]";
+const USAGE = "Usage: pnpm run test-music-asks [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]";
 
 /** The repo's test asks, from a checkout: packages/sc2-music-finder/{src,dist}/cli/ to the top. */
 const REPO_TEST_ASKS = fileURLToPath(new URL("../../../../test-music-asks.json", import.meta.url));

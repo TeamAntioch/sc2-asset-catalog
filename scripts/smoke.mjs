@@ -10,7 +10,7 @@
 // No Jev calls: TYPESAFE_API_KEY is removed from the Finder's environment, and its config folder is
 // a new empty one, so no key file a developer saved with `login` is found.
 //
-//   npm run build && node scripts/smoke.mjs [--cache <folder>]
+//   pnpm run build && node scripts/smoke.mjs [--cache <folder>]
 //
 // The cache folder is a new temporary one unless --cache names one (CI keeps it, to check the
 // extraction afterwards: SC2_ASSET_CATALOG_EXTRACTED=<cache>/extracted).
@@ -40,7 +40,7 @@ const run = (command, args, cwd) => execFileSync(command, args, { cwd, stdio: ["
 
 let finder;
 try {
-  for (const pkg of ["@team-antioch/sc2-asset-catalog", "@team-antioch/sc2-finder-kit", "@team-antioch/sc2-doodad-finder", "@team-antioch/sc2-music-finder", "@team-antioch/sc2-set-finder"]) run("npm", ["pack", "-w", pkg, "--pack-destination", packs], ROOT);
+  for (const pkg of ["@team-antioch/sc2-asset-catalog", "@team-antioch/sc2-finder-kit", "@team-antioch/sc2-doodad-finder", "@team-antioch/sc2-music-finder", "@team-antioch/sc2-set-finder"]) run("pnpm", ["--filter", pkg, "pack", "--pack-destination", packs], ROOT);
   const tarballs = (await readdir(packs)).filter((file) => file.endsWith(".tgz")).map((file) => path.join(packs, file));
   console.log(`Packed ${tarballs.map((file) => path.basename(file)).join(", ")}`);
   await writeFile(path.join(app, "package.json"), `${JSON.stringify({ name: "smoke", private: true, type: "module" })}\n`);
