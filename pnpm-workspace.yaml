@@ -1,0 +1,9 @@
+packages:
+  - packages/*
+
+# Nothing here needs its install script: esbuild's only shortens its start, onnxruntime-node's fetches
+# GPU libraries on Linux, and protobufjs's checks a version.
+allowBuilds:
+  esbuild: false
+  onnxruntime-node: false
+  protobufjs: false

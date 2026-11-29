@@ -128,7 +128,7 @@ Add to the end of a doodad's list, or start its file if it has none. A use that 
 
 For a file a game patch added, which has an id but no note, make one from your own copy of the audio: [`scripts/music-notes/`](scripts/music-notes) measures it, has Gemini listen to it and adds the note. Sending the audio to Gemini needs your own billed API key, and the guide says why.
 
-The one rule applies here as everywhere: a note describes what the music sounds like and what it suits, in general words. It never names a campaign, a map, a mission, a character or a story. "Tense build under a villain's reveal" is fine; the villain's name isn't. The tests can't know your campaign's names, so check your own: put them, one a line, in a file kept outside the repo and run `MUSIC_NOTES_DENYLIST=<that file> npm run check-music-notes` (after `npm run build`), which fails if any note names one as a whole word, in any case. With the variable set, `npm test` checks it too; without it, both do nothing.
+The one rule applies here as everywhere: a note describes what the music sounds like and what it suits, in general words. It never names a campaign, a map, a mission, a character or a story. "Tense build under a villain's reveal" is fine; the villain's name isn't. The tests can't know your campaign's names, so check your own: put them, one a line, in a file kept outside the repo and run `MUSIC_NOTES_DENYLIST=<that file> pnpm run check-music-notes` (after `pnpm run build`), which fails if any note names one as a whole word, in any case. With the variable set, `pnpm test` checks it too; without it, both do nothing.
 
 Music Uses (what a track has worked as, as Doodad Uses are for doodads) aren't taken yet.
 
@@ -160,12 +160,12 @@ The one rule is stricter here, because every path names a hero and often an abil
 ## Checking your change
 
 ```sh
-npm install
-npm test
+pnpm install
+pnpm test
 ```
 
 The tests check every description and every uses file against the schema above, their order and layout, that each uses file is for a described doodad, and that every music note has the fields of a note and no others. CI runs the same checks on your pull request.
 
 ## Code
 
-Code changes are welcome too. `npm run lint` and `npm test` must pass, and new behaviour comes with a test. The tests never call Jev or the network: they use fakes for the game data, the embeddings model and the ranker. Add a changeset (`npx changeset`) to say what changed for the packages' users. Why things are as they are: [docs/adr/](docs/adr/).
+Code changes are welcome too. `pnpm run lint` and `pnpm test` must pass, and new behaviour comes with a test. The tests never call Jev or the network: they use fakes for the game data, the embeddings model and the ranker. Add a changeset (`pnpm changeset`) to say what changed for the packages' users. Why things are as they are: [docs/adr/](docs/adr/).

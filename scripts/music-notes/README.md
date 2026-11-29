@@ -39,16 +39,16 @@ node scripts/music-notes/add-music-notes.mjs "$OUT/gemini.json" "$OUT/audio.json
 
 Both Python scripts resume where they stopped, and `gemini_describe.py` retries the files that errored. A full run over the whole game (about 850 files) took under an hour and about 1.5 M input and 0.4 M output tokens with `gemini-flash-latest`. The prompt and the answer's schema are at the top of `gemini_describe.py`. The model gets only the audio, so a file's name can't lead it.
 
-`add-music-notes.mjs` adds a note when Gemini listened to the file and step 1 measured it, and the notes have none for its base name. `--replace` puts the new note in place of an existing one, for a file you've listened to again (a correction you made by ear is better made by hand: see [CONTRIBUTING.md](../../CONTRIBUTING.md)). It writes the file in its layout (one note a line, in key order) and checks it against the schema when the packages are built (`npm run build`). Then `npm test`.
+`add-music-notes.mjs` adds a note when Gemini listened to the file and step 1 measured it, and the notes have none for its base name. `--replace` puts the new note in place of an existing one, for a file you've listened to again (a correction you made by ear is better made by hand: see [CONTRIBUTING.md](../../CONTRIBUTING.md)). It writes the file in its layout (one note a line, in key order) and checks it against the schema when the packages are built (`pnpm run build`). Then `pnpm test`.
 
 Read what Gemini wrote before you open the pull request. It is a model's hearing and is sometimes wrong, and a note never names a map, a campaign, a character or a story.
 
 ## Check the notes for names that must not ship
 
-Gemini describes what it hears, but a note can still name something it shouldn't (a campaign's mission, character or place, from a file name or a guess). Keep those names in a file of your own, outside the repo, one a line (blank lines and `#` comments are skipped), and run, from the repo root after `npm run build`:
+Gemini describes what it hears, but a note can still name something it shouldn't (a campaign's mission, character or place, from a file name or a guess). Keep those names in a file of your own, outside the repo, one a line (blank lines and `#` comments are skipped), and run, from the repo root after `pnpm run build`:
 
 ```sh
-MUSIC_NOTES_DENYLIST=~/my-names.txt npm run check-music-notes
+MUSIC_NOTES_DENYLIST=~/my-names.txt pnpm run check-music-notes
 ```
 
 It lists each note that names one as a whole word, in any case, and exits 1. Without the variable it does nothing. The names themselves never go in the repo.

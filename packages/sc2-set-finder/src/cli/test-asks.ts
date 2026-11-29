@@ -7,7 +7,7 @@
 // narrowing's p95 is over 50 ms, a warm start is over 3 s, an ask names a set the cards don't have,
 // or a Jev call fails.
 //
-//   npm run test-set-asks -- [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]
+//   pnpm run test-set-asks [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]
 //
 // An ask's expected sets are set ids. Jev's calls are live, made only when this is run by hand,
 // never by the test suite or CI; each sends an ask and its 24 candidates' cards, and they stop
@@ -31,7 +31,7 @@ import { setCards } from "../cards.ts";
 import { keySourceText, openRanker } from "../credentials.ts";
 import { openSetFinder, type SetFinder, setVectorCacheFile } from "../finder.ts";
 
-const USAGE = "Usage: npm run test-set-asks -- [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]";
+const USAGE = "Usage: pnpm run test-set-asks [--asks <file>] [--tick-log <folder>] [--runs n] [--model <name>] [--no-rank] [--budget dollars] [--json]";
 
 /** The repo's test asks, from a checkout: packages/sc2-set-finder/{src,dist}/cli/ to the top. */
 const REPO_TEST_ASKS = fileURLToPath(new URL("../../../../test-set-asks.json", import.meta.url));

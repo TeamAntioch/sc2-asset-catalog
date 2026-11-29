@@ -23,14 +23,16 @@ jobs:
       TURBO_TEAM: team-antioch
     steps:
       - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v6
+        with:
+          cache: true
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: npm run lint
-      - run: npm test
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm run build
+      - run: pnpm run lint
+      - run: pnpm test
       - name: Check the packages publish no extracted data
         run: node scripts/check-pack.mjs --list
       - name: Smoke test the Finder from an empty folder with no key
@@ -40,7 +42,7 @@ jobs:
           # Lists the gallery through GitHub's API above its limit for unauthenticated calls.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Check the real extraction
-        run: npx vitest run tests/extracted.test.ts
+        run: pnpm exec vitest run tests/extracted.test.ts
         working-directory: packages/sc2-asset-catalog
         env:
           SC2_ASSET_CATALOG_EXTRACTED: ${{ runner.temp }}/sc2-asset-catalog-cache/extracted
