@@ -1,5 +1,13 @@
 # @team-antioch/sc2-hots-effects
 
+## 0.7.0
+
+### Patch Changes
+
+- 99149a6: Describe 388 Heroes of the Storm missiles and ribbon models again, from new footage in which they move fast enough to draw their trails.
+- Updated dependencies [63781f1]
+  - @team-antioch/sc2-asset-catalog@0.7.0
+
 ## 0.6.1
 
 ### Patch Changes
