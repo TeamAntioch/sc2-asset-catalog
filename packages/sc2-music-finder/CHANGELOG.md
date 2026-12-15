@@ -1,5 +1,13 @@
 # @team-antioch/sc2-music-finder
 
+## 0.7.0
+
+### Patch Changes
+
+- Updated dependencies [63781f1]
+  - @team-antioch/sc2-asset-catalog@0.7.0
+  - @team-antioch/sc2-finder-kit@0.7.0
+
 ## 0.6.1
 
 ### Patch Changes
