@@ -39,7 +39,7 @@ jobs:
         run: node scripts/smoke.mjs --cache "${{ runner.temp }}/sc2-asset-catalog-cache"
         env:
           TYPESAFE_API_KEY: ""
-          # Lists the gallery through GitHub's API above its limit for unauthenticated calls.
+          # Lists the music mirror through GitHub's API above its limit for unauthenticated calls.
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Check the real extraction
         run: pnpm exec vitest run tests/extracted.test.ts
