@@ -8,7 +8,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { runCatalogCli } from "../src/cli.js";
-import { GALLERY_TREE_URL } from "../src/catalog/extract-catalog.js";
+import { GALLERY_MANIFEST_URL } from "../src/catalog/extract-catalog.js";
 import { SC2_GAME_DATA_URL } from "../src/catalog/extract-doodads.js";
 import { extractTextureFields, extractTextures, extractTilesetTextures, type TexturePackage } from "../src/catalog/extract-textures.js";
 import { getTexture, readTextureCatalog, TEXTURE_EXTRACTED_FILE, TEXTURE_EXTRACTED_INFO_FILE } from "../src/catalog/texture-catalog.js";
@@ -101,7 +101,7 @@ describe("extractTextures", () => {
     [data("mods/core.sc2mod", "TerrainTexData.xml")]: TEX_CORE,
     [data("mods/void.sc2mod", "TerrainTexData.xml")]: TEX_VOID,
     [`${SC2_GAME_DATA_URL}/mods/core.sc2mod/enus.sc2data/LocalizedData/GameStrings.txt`]: STRINGS,
-    [GALLERY_TREE_URL]: JSON.stringify({ tree: [{ path: "public/tilesets/Dunes_Sand.jpg" }, { path: "public/doodads/Dunes_Panels.jpg" }] }),
+    [GALLERY_MANIFEST_URL]: JSON.stringify({ files: { "tilesets/Dunes_Sand.jpg": [1, "0"], "doodads/Dunes_Panels.jpg": [1, "0"] } }),
   };
   const fakeFetch = (async (url: string | URL) => {
     const body = table[String(url)];

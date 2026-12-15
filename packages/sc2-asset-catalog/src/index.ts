@@ -57,6 +57,7 @@ export {
   type StockSourcesOptions,
 } from "./catalog/doodad-search.js";
 export { extractCatalog, type ExtractCatalogOptions, type ExtractedCatalog, hasExtractedCatalog } from "./catalog/extract-catalog.js";
+export { GALLERY_MANIFEST_URL, GALLERY_MEDIA_URL } from "./catalog/gallery-media.js";
 export { type ExtractCliffsOptions, type ExtractedCliffCounts, extractCliffs } from "./catalog/extract-cliffs.js";
 export { extractDecals, type ExtractDecalsOptions, type ExtractedDecals } from "./catalog/extract-decals.js";
 export {

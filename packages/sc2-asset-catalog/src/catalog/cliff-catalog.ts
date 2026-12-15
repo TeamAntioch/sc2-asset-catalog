@@ -6,6 +6,7 @@ import { z } from "zod";
 import { npxHint } from "../util/npx.js";
 import { parseJsonFile, TextSchema as Text } from "../util/parse-json.js";
 import { CLIFF_DESCRIPTIONS_PATH } from "./catalog-dirs.js";
+import { GALLERY_MEDIA_URL } from "./gallery-media.js";
 
 // The cliff catalog is two files joined by cliff set id (docs/adr/0001, as the doodads'):
 // - data/cliff-descriptions.json, what we write and ship: each pictured cliff set's look, kind,
@@ -50,7 +51,7 @@ export function parseCliffDescriptions(text: string, shown: string): Record<stri
 export type ExtractedCliffSet = {
   /** The tilesets that list it, in id order. */
   readonly tilesets: readonly string[];
-  /** Its sc2-mapping-reference gallery picture's file name (public/cliffs). */
+  /** Its sc2-mapping-reference gallery picture's file name (its cliffs media folder). */
   readonly image?: string;
   /** How the picture was found when not by the set's own name: `family`, its base family's (an Ex1/Ex2 re-release), or `alias`, the gallery's other name for it. */
   readonly imageMatch?: "family" | "alias";
@@ -150,7 +151,7 @@ export function searchCliffSets(catalog: CliffCatalog, { words = [], kind, tone,
 }
 
 /** The sc2-mapping-reference gallery's cliff pictures. */
-export const CLIFF_GALLERY_URL = "https://raw.githubusercontent.com/TeamAntioch/sc2-mapping-reference/main/public/cliffs";
+export const CLIFF_GALLERY_URL = `${GALLERY_MEDIA_URL}/cliffs`;
 
 /** Where a cliff set's gallery picture is: `image` its file name, `thumbnail` its small copy (`_tn`), `base` the gallery's address. */
 export function cliffPictureUrl(image: string, { thumbnail = false, base = CLIFF_GALLERY_URL }: { readonly thumbnail?: boolean; readonly base?: string } = {}): string {

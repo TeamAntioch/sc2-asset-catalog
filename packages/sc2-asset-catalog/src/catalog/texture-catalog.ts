@@ -69,7 +69,7 @@ export type ExtractedTexture = {
   readonly file?: string;
   /** Its English name in the Editor. */
   readonly name?: string;
-  /** Its sc2-mapping-reference gallery picture's file name (public/tilesets). */
+  /** Its sc2-mapping-reference gallery picture's file name (its tilesets media folder). */
   readonly image?: string;
   /** `fuzzy` when the picture was found by the words of its name, not by its file, name or id. */
   readonly imageMatch?: "fuzzy";

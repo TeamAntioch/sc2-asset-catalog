@@ -5,13 +5,14 @@ import { z } from "zod";
 
 import { parseJsonFile, TextSchema as Text } from "../util/parse-json.js";
 import { SET_LOOKS_PATH } from "./catalog-dirs.js";
+import { GALLERY_MEDIA_URL } from "./gallery-media.js";
 
 // The cinematic sets' looks (docs/adr/0005): data/set-looks.json holds, for each of the campaign
 // cutscenes' sets made only from Blizzard's own files, what we wrote of it (an agent looked at
 // pictures of the set and described the place) and what we measured (its size and camera count),
 // keyed by set id, with its name and Cutscene Editor files as the keys that find it in the game.
 // Nothing else in it is extracted from the game. Its pictures are in sc2-mapping-reference under
-// public/sets/<set id>/, linked by URL, as the doodads' are.
+// its sets media folder, <set id>/, linked by URL, as the doodads' are.
 
 /** A set's kind: `props` loose objects for map terrain with no room, `effects` only particles, holograms or light. */
 export const SET_KINDS = ["room", "exterior", "space", "props", "effects", "unclear"] as const;
@@ -84,7 +85,7 @@ export function readSetLooks(file: string = SET_LOOKS_PATH): Map<string, SetLook
 }
 
 /** The sc2-mapping-reference gallery's set pictures, a folder a set id. */
-export const SET_GALLERY_URL = "https://raw.githubusercontent.com/TeamAntioch/sc2-mapping-reference/main/public/sets";
+export const SET_GALLERY_URL = `${GALLERY_MEDIA_URL}/sets`;
 
 /** The pictures every set has beside its card pictures. */
 export const SET_VIEWS = ["plan.jpg", "overview.jpg"] as const;
@@ -92,7 +93,7 @@ export const SET_VIEWS = ["plan.jpg", "overview.jpg"] as const;
 /**
  * Where one of a set's pictures is: `file` is a card picture (`card/1.jpg`) or one of SET_VIEWS,
  * `inGame` its frame filmed in game (`card/1-game.jpg`), `thumbnail` its small copy (`_tn`), and
- * `base` the gallery's address (another copy of sc2-mapping-reference's public/sets, such as the
+ * `base` the gallery's address (another copy of sc2-mapping-reference's sets media folder, such as the
  * site's own).
  */
 export function setPictureUrl(id: string, file: string, { inGame = false, thumbnail = false, base = SET_GALLERY_URL }: { readonly inGame?: boolean; readonly thumbnail?: boolean; readonly base?: string } = {}): string {

@@ -54,7 +54,7 @@ describe("parsing a looks file", () => {
 
 describe("a set picture's address", () => {
   it("is the gallery's folder for the set, with -game for the in-game frame and _tn for the thumbnail", () => {
-    expect(setPictureUrl("a-room", "card/1.jpg")).toBe("https://raw.githubusercontent.com/TeamAntioch/sc2-mapping-reference/main/public/sets/a-room/card/1.jpg");
+    expect(setPictureUrl("a-room", "card/1.jpg")).toBe("https://screference.antioch.games/media/sets/a-room/card/1.jpg");
     expect(setPictureUrl("a-room", "card/1.jpg", { inGame: true, thumbnail: true })).toMatch(/\/a-room\/card\/1-game_tn\.jpg$/);
     expect(setPictureUrl("a-room", "plan.jpg", { base: "/sets/" })).toBe("/sets/a-room/plan.jpg");
   });

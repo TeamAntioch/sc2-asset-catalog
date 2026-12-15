@@ -9,7 +9,7 @@ import path from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
 import { CATALOG_USAGE, runCatalogCli } from "../src/cli.js";
-import { GALLERY_TREE_URL } from "../src/catalog/extract-catalog.js";
+import { GALLERY_MANIFEST_URL } from "../src/catalog/extract-catalog.js";
 import { SC2_GAME_DATA_URL } from "../src/catalog/extract-doodads.js";
 import { MUSIC_EXTRACTED_FILE, MUSIC_MIRROR_RAW_URL, MUSIC_MIRROR_TREE_URL } from "../src/catalog/extract-music.js";
 import type { RunViewer } from "../src/catalog/whiteoutflakes.js";
@@ -27,7 +27,7 @@ const fetch = (async (url: string | URL) => {
   const table: Record<string, string> = {
     [`${SC2_GAME_DATA_URL}/mods/liberty.sc2mod/base.sc2data/GameData/ActorData.xml`]: catalog(`    <CActorDoodad id="Rock"/>`),
     [`${SC2_GAME_DATA_URL}/mods/liberty.sc2mod/base.sc2data/GameData/ModelData.xml`]: catalog(`    <CModel id="Rock"/>`),
-    [GALLERY_TREE_URL]: JSON.stringify({ tree: [{ path: "public/doodads/Rock.jpg" }] }),
+    [GALLERY_MANIFEST_URL]: JSON.stringify({ files: { "doodads/Rock.jpg": [1, "0"] } }),
   };
   const body = table[String(url)];
   return body === undefined ? new Response("", { status: 404 }) : new Response(body);

@@ -1,7 +1,7 @@
 // Extracting the terrain textures' fields into the user's cache (docs/adr/0001), as for the
 // doodads': each tileset's blend textures from SC2GameData's TerrainData.xml (terrain-data.ts), each
 // texture's file from TerrainTexData.xml and English name from GameStrings.txt, and its picture from
-// the sc2-mapping-reference gallery's public/tilesets list. Written to the cache folder's extracted/:
+// the sc2-mapping-reference gallery's tilesets, from its media list. Written to the cache folder's extracted/:
 //
 //   texture-extracted.json       each tileset's blend textures in layer order, and each texture's fields
 //   texture-extracted-info.json  when and from where they were extracted
@@ -15,13 +15,13 @@ import path from "node:path";
 
 import { writeWhole } from "../util/write-whole.js";
 import { extractedDir as extractedDirOf, TEXTURE_DESCRIPTIONS_PATH } from "./catalog-dirs.js";
-import { type FetchOptions, GALLERY_TREE_URL, galleryFileNames } from "./extract-catalog.js";
+import { type FetchOptions, GALLERY_MANIFEST_URL, galleryFileNames } from "./extract-catalog.js";
 import { type Entry, readEntries, resolve, SC2_GAME_DATA_PACKAGES, SC2_GAME_DATA_URL } from "./extract-doodads.js";
 import { fetchTerrainData, readTerrainTilesets, terrainTilesetIds, tilesetField } from "./terrain-data.js";
 import { type ExtractedTexture, type ExtractedTextures, parseTextureDescriptions, TEXTURE_EXTRACTED_FILE, TEXTURE_EXTRACTED_INFO_FILE } from "./texture-catalog.js";
 
 /** The gallery's folder of texture pictures in sc2-mapping-reference. */
-export const TEXTURE_GALLERY_FOLDER = "public/tilesets/";
+export const TEXTURE_GALLERY_FOLDER = "tilesets/";
 
 /** Each tileset's blend textures in layer order (resolved through its parents), for every tileset that has any, in id order; an empty slot is "". */
 export function extractTilesetTextures(terrainData: readonly string[]): Record<string, string[]> {
@@ -135,7 +135,7 @@ export async function fetchTextureData({ fetch = globalThis.fetch, packages = SC
   );
 }
 
-export type ExtractTexturesOptions = Pick<FetchOptions, "fetch" | "listGitTree" | "packages" | "log"> & {
+export type ExtractTexturesOptions = Pick<FetchOptions, "fetch" | "packages" | "log"> & {
   /** The folder to write to (the cache folder's extracted/ by default). */
   readonly extractedDir?: string;
   /** The descriptions to report unextracted ids of (this package's by default). */
@@ -180,7 +180,7 @@ export async function extractTextures(options: ExtractTexturesOptions = {}): Pro
   // The info file goes first and comes back last, so an extraction cut short isn't taken for a whole one.
   await rm(path.join(dir, TEXTURE_EXTRACTED_INFO_FILE), { force: true });
   await writeWhole(path.join(dir, TEXTURE_EXTRACTED_FILE), `${JSON.stringify(extracted, null, 2)}\n`);
-  await writeWhole(path.join(dir, TEXTURE_EXTRACTED_INFO_FILE), `${JSON.stringify({ extracted: new Date().toISOString(), source: SC2_GAME_DATA_URL, gallery: GALLERY_TREE_URL, ...counts }, null, 2)}\n`);
+  await writeWhole(path.join(dir, TEXTURE_EXTRACTED_INFO_FILE), `${JSON.stringify({ extracted: new Date().toISOString(), source: SC2_GAME_DATA_URL, gallery: GALLERY_MANIFEST_URL, ...counts }, null, 2)}\n`);
   log(`${counts.textures} textures in ${counts.tilesets} tilesets, ${counts.pictured} with a gallery picture -> ${dir}`);
   if (unextracted.length) log(`${unextracted.length} described textures weren't extracted, so they're left out of the catalog: ${unextracted.join(", ")}`);
   return { ...counts, unextracted };

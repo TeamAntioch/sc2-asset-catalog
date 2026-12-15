@@ -28,7 +28,7 @@ export function stockSources(cacheDir: string): FinderSources {
  * Extracts the catalog into the cache folder unless it holds an extraction already. A failure says
  * to run the extract command once there is a connection.
  */
-export async function ensureCatalog(cacheDir: string, { log = () => {}, ...fetching }: Pick<FetchOptions, "fetch" | "listGitTree" | "log"> = {}): Promise<void> {
+export async function ensureCatalog(cacheDir: string, { log = () => {}, ...fetching }: Pick<FetchOptions, "fetch" | "log"> = {}): Promise<void> {
   const dir = extractedDir(cacheDir);
   if (hasExtractedCatalog(dir)) return;
   log(`Extracting the catalog from SC2GameData into ${dir} (once; about a minute)`);

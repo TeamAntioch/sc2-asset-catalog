@@ -11,9 +11,10 @@ import path from "node:path";
 import { writeWhole } from "../util/write-whole.js";
 import { catalogCacheDir } from "./catalog-dirs.js";
 import type { TextureEntry } from "./texture-catalog.js";
+import { GALLERY_MEDIA_URL } from "./gallery-media.js";
 
 /** The sc2-mapping-reference gallery's texture pictures, by the extracted `image` file name. */
-export const TEXTURE_GALLERY_URL = "https://raw.githubusercontent.com/TeamAntioch/sc2-mapping-reference/main/public/tilesets";
+export const TEXTURE_GALLERY_URL = `${GALLERY_MEDIA_URL}/tilesets`;
 
 /** Where a texture's gallery picture is: `image` its file name, `thumbnail` its small copy (`_tn`), `base` the gallery's address. */
 export function texturePictureUrl(image: string, { thumbnail = false, base = TEXTURE_GALLERY_URL }: { readonly thumbnail?: boolean; readonly base?: string } = {}): string {
@@ -26,7 +27,7 @@ export const texturePictureDir = (cacheDir: string = catalogCacheDir()): string 
 export type PictureOptions = {
   /** The folder pictures are kept in (texturePictureDir). */
   readonly pictureDir: string;
-  /** A local copy of the gallery (sc2-mapping-reference's public/tilesets), read before fetching. */
+  /** A local copy of the gallery (sc2-mapping-reference's tilesets media folder), read before fetching. */
   readonly gallery?: string;
   readonly fetch?: typeof globalThis.fetch;
 };

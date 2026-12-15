@@ -86,7 +86,7 @@ describe("parsing a looks file", () => {
 
 describe("an effect picture's address", () => {
   it("is the model's path under Assets/Effects in the gallery, with _tn for the thumbnail", () => {
-    expect(effectPictureUrl("Assets/Effects/Protoss/Blink/Blink.m3")).toBe("https://raw.githubusercontent.com/TeamAntioch/sc2-mapping-reference/main/public/effects/Protoss/Blink/Blink.jpg");
+    expect(effectPictureUrl("Assets/Effects/Protoss/Blink/Blink.m3")).toBe("https://screference.antioch.games/media/effects/Protoss/Blink/Blink.jpg");
     expect(effectPictureUrl("Assets/Effects/Protoss/Blink/Blink.m3", { thumbnail: true })).toMatch(/\/effects\/Protoss\/Blink\/Blink_tn\.jpg$/);
     expect(effectPictureUrl("Assets/Effects/Other/A B.m3", { base: "/effects/" })).toBe("/effects/Other/A%20B.jpg");
   });
