@@ -31,7 +31,7 @@ describe("a card", () => {
     const cards = effectCards();
     expect(cards.length).toBeGreaterThan(1000);
     expect(cards.map((card) => card.name)).toEqual([...cards.map((card) => card.name)].sort((a, b) => a.localeCompare(b)));
-    expect(cards[0]!.picture.url).toMatch(/^https:\/\/raw\.githubusercontent\.com\/TeamAntioch\/sc2-mapping-reference\/main\/public\/effects\//);
+    expect(cards[0]!.picture.url).toMatch(/^https:\/\/screference\.antioch\.games\/media\/effects\//);
   });
 });
 

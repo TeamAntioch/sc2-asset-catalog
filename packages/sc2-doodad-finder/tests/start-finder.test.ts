@@ -126,10 +126,7 @@ describe("startFinder with the public defaults", () => {
     const failing = (async () => {
       throw new TypeError("fetch failed");
     }) as unknown as typeof globalThis.fetch;
-    const listGitTree = async (): Promise<string[]> => {
-      throw new Error("git: not found");
-    };
-    const starting = startFinder({ cacheDir: cache(), embedder: fakeEmbedder(), env: noKey(), port: 0, fetch: failing, listGitTree });
+    const starting = startFinder({ cacheDir: cache(), embedder: fakeEmbedder(), env: noKey(), port: 0, fetch: failing });
     await expect(starting).rejects.toThrow(/fetch failed/);
     // In the form an npx user can run, too.
     await expect(starting).rejects.toThrow(npxHint("@team-antioch/sc2-doodad-finder extract"));
@@ -143,16 +140,9 @@ describe("startFinder with the public defaults", () => {
         init!.signal!.addEventListener("abort", () => reject(new Error("aborted")));
       })) as unknown as typeof globalThis.fetch;
     const lines: string[] = [];
-    let cloned = false;
-    const listGitTree = async (): Promise<string[]> => {
-      cloned = true;
-      return [];
-    };
-    const starting = startFinder({ cacheDir: cache(), embedder: async () => Promise.reject(new MissingRuntimeError("install the runtime")), env: noKey(), port: 0, fetch: hanging, listGitTree, log: (line) => lines.push(line) });
+    const starting = startFinder({ cacheDir: cache(), embedder: async () => Promise.reject(new MissingRuntimeError("install the runtime")), env: noKey(), port: 0, fetch: hanging, log: (line) => lines.push(line) });
     await expect(starting).rejects.toBeInstanceOf(MissingRuntimeError);
     await new Promise((resolve) => setTimeout(resolve, 20));
-    // The stopped API listing doesn't fall back to git.
-    expect(cloned).toBe(false);
     expect(signals.length).toBeGreaterThan(0);
     expect(signals.every((signal) => signal.aborted)).toBe(true);
     const said = lines.length;
@@ -164,10 +154,7 @@ describe("startFinder with the public defaults", () => {
     const failing = (async () => {
       throw new TypeError("fetch failed");
     }) as unknown as typeof globalThis.fetch;
-    const listGitTree = async (): Promise<string[]> => {
-      throw new Error("git: not found");
-    };
-    const starting = startFinder({ cacheDir: cache(), embedder: () => new Promise<never>(() => {}), env: noKey(), port: 0, fetch: failing, listGitTree });
+    const starting = startFinder({ cacheDir: cache(), embedder: () => new Promise<never>(() => {}), env: noKey(), port: 0, fetch: failing });
     await expect(starting).rejects.toThrow(/Couldn't extract the catalog/);
   });
 
@@ -175,10 +162,7 @@ describe("startFinder with the public defaults", () => {
     const failing = (async () => {
       throw new TypeError("fetch failed");
     }) as unknown as typeof globalThis.fetch;
-    const listGitTree = async (): Promise<string[]> => {
-      throw new Error("git: not found");
-    };
-    const starting = startFinder({ cacheDir: cache(), embedder: async () => Promise.reject(new Error("model download failed")), env: noKey(), port: 0, fetch: failing, listGitTree });
+    const starting = startFinder({ cacheDir: cache(), embedder: async () => Promise.reject(new Error("model download failed")), env: noKey(), port: 0, fetch: failing });
     await expect(starting).rejects.toThrow(/Couldn't extract the catalog/);
   });
 

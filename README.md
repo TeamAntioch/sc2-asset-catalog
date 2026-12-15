@@ -56,7 +56,7 @@ Options:
 
 `npx @team-antioch/sc2-doodad-finder extract` (`sc2-doodad-finder extract` where it is installed) builds the catalog's extracted fields again, for instance after a game patch, and starts nothing. It is the catalog's own `sc2-asset-catalog extract`.
 
-The extraction lists the gallery's pictures through GitHub's API, which allows 60 calls an hour from one address without a token. Past that, or with `GITHUB_TOKEN` unset on a shared address, it lists them with `git` instead (a shallow clone with no pictures in it, a second or so). Without either, set `GITHUB_TOKEN` or install git.
+The extraction lists the gallery's pictures from sc2-mapping-reference's media list (`https://screference.antioch.games/media/manifest.json`), one request with no rate limit, and links each picture under `https://screference.antioch.games/media/`.
 
 ### The cache folder
 

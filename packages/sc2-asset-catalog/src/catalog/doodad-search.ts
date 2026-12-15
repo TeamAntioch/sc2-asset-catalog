@@ -25,6 +25,7 @@ import type { DoodadNote } from "./doodad-notes.js";
 import { type SheetJob, sheetName, sheetPath, sheetRenders } from "./catalog-sheets.js";
 import { type DoodadUse, mergeUses, readDoodadUses } from "./doodad-uses.js";
 import { DOODADS_FILE, readDoodads } from "./doodads.js";
+import { GALLERY_MEDIA_URL } from "./gallery-media.js";
 
 /** A game doodad as the search reads it: its doodad catalog entry (doodad-catalog.ts) and its model's variation count (the extracted doodads.json). */
 export type SearchableDoodad = {
@@ -102,6 +103,8 @@ export type DoodadSearchSources = {
    * looked for under the root only. A missing sheet whose renders are found so is built beside them.
    */
   readonly pictureFallback?: PictureFallback | undefined;
+  /** Where a candidate's gallery picture is linked from: DOODAD_GALLERY_URL by default. */
+  readonly galleryBase?: string | undefined;
 };
 
 /** Another place to look for a picture file: see DoodadSearchSources' pictureFallback. */
@@ -140,7 +143,7 @@ export type DoodadSearchSource = "doodad" | "terrain-object" | "mod";
 export type DoodadPicture = { readonly kind: "sheet"; readonly path: string } | { readonly kind: "image"; readonly url: string } | { readonly kind: "none" };
 
 /** The sc2-mapping-reference gallery's doodad and terrain-object pictures, by the catalogs' `image` file name. */
-export const DOODAD_GALLERY_URL = "https://raw.githubusercontent.com/TeamAntioch/sc2-mapping-reference/main/public/doodads";
+export const DOODAD_GALLERY_URL = `${GALLERY_MEDIA_URL}/doodads`;
 
 export type DoodadSearchResult = {
   readonly id: string;
@@ -440,7 +443,7 @@ const modCandidate = (id: string, doodad: SearchableModDoodad): Candidate => ({
 });
 
 /** Where the sources look for pictures: their root, and their pictureFallback when they have one. */
-type PictureSearch = Pick<DoodadSearchSources, "root" | "pictureFallback">;
+type PictureSearch = Pick<DoodadSearchSources, "root" | "pictureFallback" | "galleryBase">;
 
 /**
  * The sheet a candidate has on this machine, by its real path: its catalog entry's, else the one the
@@ -550,7 +553,7 @@ function withNotesUnmarked({ description: catalogDescription, ...candidate }: Ca
 /** What to judge a candidate from: its sheet when one is here, else its gallery picture, else none. */
 function pictureOf(candidate: Pick<Candidate, "sheet" | "builtSheet" | "image">, search: PictureSearch): DoodadPicture {
   const sheet = sheetHere(candidate, search);
-  return sheet ? { kind: "sheet", path: sheet } : candidate.image ? { kind: "image", url: `${DOODAD_GALLERY_URL}/${encodeURIComponent(candidate.image)}` } : { kind: "none" };
+  return sheet ? { kind: "sheet", path: sheet } : candidate.image ? { kind: "image", url: `${search.galleryBase ?? DOODAD_GALLERY_URL}/${encodeURIComponent(candidate.image)}` } : { kind: "none" };
 }
 
 /** The candidate's picture and whether its renders are here, which only the results returned need. */

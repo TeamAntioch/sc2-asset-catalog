@@ -10,7 +10,6 @@
 import path from "node:path";
 
 import { catalogCacheDir } from "@team-antioch/sc2-asset-catalog/catalog/catalog-dirs.js";
-import { gitTreeFiles, type ListGitTree } from "@team-antioch/sc2-asset-catalog/catalog/extract-catalog.js";
 import { loadTogether } from "@team-antioch/sc2-finder-kit/load-together.js";
 
 import { type KeySource, openRanker } from "./credentials.ts";
@@ -53,9 +52,8 @@ export type StartFinderOptions = {
   readonly settingsFile?: string;
   /** For tests: the embeddings model in place of the local one, or what loads it. */
   readonly embedder?: Embedder | (() => Promise<Embedder>);
-  /** For tests: the fetch a first start extracts the catalog with, and what lists the gallery when GitHub's API refuses. */
+  /** For tests: the fetch a first start extracts the catalog with. */
   readonly fetch?: typeof globalThis.fetch;
-  readonly listGitTree?: ListGitTree;
   /** For tests: the environment the key and the config folder are read from (the process's by default). */
   readonly env?: Readonly<Record<string, string | undefined>>;
   /** For sc2-adjutant, may change: more for /status to say. */
@@ -89,11 +87,7 @@ export async function startFinder(options: StartFinderOptions = {}): Promise<Run
     log,
     extract: options.sources
       ? undefined
-      : ({ log: quiet, fetch, signal }) => {
-          // A stopped API listing must not fall back to a git clone that nothing could stop.
-          const listGitTree: ListGitTree = (url, folder) => (signal.aborted ? Promise.reject(new Error("stopped")) : (options.listGitTree ?? gitTreeFiles)(url, folder));
-          return ensureCatalog(cacheDir, { log: quiet, fetch, listGitTree });
-        },
+      : ({ log: quiet, fetch }) => ensureCatalog(cacheDir, { log: quiet, fetch }),
   });
   const sources = options.sources ?? stockSources(cacheDir);
   const logFile = payloadLogFile("finder-", cacheDir);

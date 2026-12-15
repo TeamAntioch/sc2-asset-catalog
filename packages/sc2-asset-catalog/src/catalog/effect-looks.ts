@@ -5,13 +5,14 @@ import { z } from "zod";
 
 import { parseJsonFile, TextSchema as Text } from "../util/parse-json.js";
 import { EFFECT_LOOKS_PATH } from "./catalog-dirs.js";
+import { GALLERY_MEDIA_URL } from "./gallery-media.js";
 
 // The effect models' looks (docs/adr/0007): data/effect-looks.json holds, for each of the game's
 // effect models (the .m3 files under Assets/Effects), what we wrote of it. An agent looked at
 // frames of the effect filmed in the game, on a Marine on plain ground (sc2-adjutant's effect
 // tour), and described what it shows, keyed by the model's path in the game's data. Nothing else
 // in it is extracted from the game. Its pictures are in sc2-mapping-reference under
-// public/effects/, at the model's own path, linked by URL, as the doodads' are.
+// its effects media folder, at the model's own path, linked by URL, as the doodads' are.
 
 /**
  * What an effect is, to the eye: `burst` a one-off flash, explosion, splash or impact; `beam` a
@@ -92,12 +93,12 @@ export function readEffectLooks(file: string = EFFECT_LOOKS_PATH): Map<string, E
 }
 
 /** The sc2-mapping-reference gallery's effect pictures, at each model's path under Assets/Effects. */
-export const EFFECT_GALLERY_URL = "https://raw.githubusercontent.com/TeamAntioch/sc2-mapping-reference/main/public/effects";
+export const EFFECT_GALLERY_URL = `${GALLERY_MEDIA_URL}/effects`;
 
 /**
  * Where an effect's picture is: the frame of it with most on screen, at the model's path under
  * Assets/Effects with .jpg for .m3 (`Protoss/Blink/Blink.jpg`); `thumbnail` its small copy (`_tn`),
- * and `base` the gallery's address (another copy of sc2-mapping-reference's public/effects, such
+ * and `base` the gallery's address (another copy of sc2-mapping-reference's effects media folder, such
  * as the site's own).
  */
 export function effectPictureUrl(file: string, { thumbnail = false, base = EFFECT_GALLERY_URL }: { readonly thumbnail?: boolean; readonly base?: string } = {}): string {

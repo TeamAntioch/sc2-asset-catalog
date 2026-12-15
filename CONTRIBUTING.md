@@ -23,7 +23,7 @@ Descriptions, Doodad Uses, decal descriptions and music notes are about the dood
 
 | Field | What goes in it |
 | --- | --- |
-| `look` | What you see, in a short phrase: shape, material, colour, condition. Write it from a picture of the doodad: its [gallery picture](https://github.com/TeamAntioch/sc2-mapping-reference/tree/main/public/doodads), a render, or the Editor. If it has variations, say how they differ. |
+| `look` | What you see, in a short phrase: shape, material, colour, condition. Write it from a picture of the doodad: its [gallery picture](https://screference.antioch.games/doodads), a render, or the Editor. If it has variations, say how they differ. |
 | `kind` | `natural`, `built` or `creature`. |
 | `size` | `tiny`, `small`, `medium`, `large` or `huge`, next to a Marine. |
 | `role` | `cliff`, `structure`, `prop`, `clutter`, `foliage`, `decal` or `effect`. |
@@ -37,7 +37,7 @@ A doodad without a description still turns up in searches, by its name and the w
 
 ## Fixing or adding a cliff set description
 
-`data/cliff-descriptions.json` maps each cliff set id (such as `AgriaCliff0`) to its description, written from its [gallery picture](https://github.com/TeamAntioch/sc2-mapping-reference/tree/main/public/cliffs):
+`data/cliff-descriptions.json` maps each cliff set id (such as `AgriaCliff0`) to its description, written from its [gallery picture](https://screference.antioch.games/cliffs):
 
 ```json
 "AgriaCliff0": {
@@ -59,7 +59,7 @@ Nothing else goes in a description: the tilesets and the picture are extracted. 
 
 ## Fixing or adding a terrain texture description
 
-`data/texture-descriptions.json` maps each terrain texture id (such as `AgriaDirt`) to its description, written from its [gallery picture](https://github.com/TeamAntioch/sc2-mapping-reference/tree/main/public/tilesets):
+`data/texture-descriptions.json` maps each terrain texture id (such as `AgriaDirt`) to its description, written from its [gallery picture](https://screference.antioch.games/tilesets):
 
 ```json
 "AgriaDirt": {
@@ -134,7 +134,7 @@ Music Uses (what a track has worked as, as Doodad Uses are for doodads) aren't t
 
 ## Fixing an effect look
 
-`packages/sc2-asset-catalog/data/effect-looks.json` says what each of the game's effect models looks like, keyed by the model's path (`"Assets/Effects/Protoss/Blink/Blink.m3": {…}`). An agent wrote each look from frames of the effect filmed in the game on a Marine, so it can be wrong: a burst over before any frame caught it, or an effect too small to make out. Check it against the effect's [gallery picture](https://github.com/TeamAntioch/sc2-mapping-reference/tree/main/public/effects) or the effect in the Editor, then edit it directly and open a pull request saying what you saw.
+`packages/sc2-asset-catalog/data/effect-looks.json` says what each of the game's effect models looks like, keyed by the model's path (`"Assets/Effects/Protoss/Blink/Blink.m3": {…}`). An agent wrote each look from frames of the effect filmed in the game on a Marine, so it can be wrong: a burst over before any frame caught it, or an effect too small to make out. Check it against the effect's [gallery picture](https://screference.antioch.games/effects) or the effect in the Editor, then edit it directly and open a pull request saying what you saw.
 
 | Field | What goes in it |
 | --- | --- |

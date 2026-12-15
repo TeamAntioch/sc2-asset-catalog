@@ -11,8 +11,7 @@ import {
   extractCatalogFields,
   extractDoodadModels,
   fetchGameData,
-  GALLERY_GIT_URL,
-  GALLERY_TREE_URL,
+  GALLERY_MANIFEST_URL,
   galleryFileNames,
   hasExtractedCatalog,
 } from "../src/catalog/extract-catalog.js";
@@ -56,17 +55,6 @@ function fakeFetch(table: Record<string, string>) {
   return { fetch: fetch as typeof globalThis.fetch, asked };
 }
 
-/** A git listing that answers with these repository paths, counting its calls; one that fails with none. */
-function fakeGit(paths?: readonly string[]) {
-  const asked: string[] = [];
-  const listGitTree = async (url: string, folder: string): Promise<string[]> => {
-    asked.push(`${url} ${folder}`);
-    if (!paths) throw new Error("git: not found");
-    return paths.filter((file) => file.startsWith(folder));
-  };
-  return { listGitTree, asked };
-}
-
 const file = (pkg: string, rest: string) => `${SC2_GAME_DATA_URL}/${pkg}/${rest}`;
 const GAME_DATA = {
   [file("mods/liberty.sc2mod", "base.sc2data/GameData/ActorData.xml")]: LIBERTY_ACTORS,
@@ -75,16 +63,9 @@ const GAME_DATA = {
   [file("campaigns/void.sc2campaign", "base.sc2data/GameData/ActorData.xml")]: VOID_ACTORS,
   [file("campaigns/void.sc2campaign", "base.sc2data/GameData/ModelData.xml")]: VOID_MODELS,
 };
-const GALLERY = JSON.stringify({
-  truncated: false,
-  tree: [
-    { path: "public/doodads/Crate.jpg", type: "blob" },
-    { path: "public/doodads/Crate_tn.jpg", type: "blob" },
-    { path: "public/doodads/Void_-_Aiur_Pillar.jpg", type: "blob" },
-    { path: "public/doodads/Street_Lamp.png", type: "blob" },
-    { path: "public/terrain/Dirt.jpg", type: "blob" },
-  ],
-});
+/** The gallery's media list, as sc2-mapping-reference serves it, with these paths. */
+const manifest = (paths: readonly string[]) => JSON.stringify({ files: Object.fromEntries(paths.map((path) => [path, [1, "0123456789abcdef"]])) });
+const GALLERY = manifest(["doodads/Crate.jpg", "doodads/Crate_tn.jpg", "doodads/Crate_md.jpg", "doodads/Void_-_Aiur_Pillar.jpg", "doodads/Street_Lamp.png", "terrain/Dirt.jpg", "effects/Protoss/Blink/Blink.jpg"]);
 
 let dir: string | undefined;
 afterEach(async () => {
@@ -134,38 +115,20 @@ describe("extractDoodadModels", () => {
 });
 
 describe("galleryFileNames", () => {
-  it("lists the gallery's doodad pictures, leaving out the small ones and other folders", async () => {
-    const { fetch, asked } = fakeFetch({ [GALLERY_TREE_URL]: GALLERY });
+  it("lists the gallery's doodad pictures from its media list, leaving out the small ones and other folders", async () => {
+    const { fetch, asked } = fakeFetch({ [GALLERY_MANIFEST_URL]: GALLERY });
     expect(await galleryFileNames({ fetch })).toEqual(["Crate.jpg", "Void_-_Aiur_Pillar.jpg"]);
-    expect(asked).toEqual([GALLERY_TREE_URL]);
+    expect(asked).toEqual([GALLERY_MANIFEST_URL]);
   });
 
-  it("lists the gallery's files with git when GitHub's API refuses (as it does past its rate limit) or cuts the listing short", async () => {
-    const paths = ["public/doodads/Crate.jpg", "public/doodads/Crate_tn.jpg", "public/doodads/Void_-_Aiur_Pillar.jpg", "public/terrain/Dirt.jpg"];
-    const lines: string[] = [];
-    const { fetch, asked } = fakeFetch({});
-    const git = fakeGit(paths);
-    expect(await galleryFileNames({ fetch, listGitTree: git.listGitTree, log: (line) => lines.push(line) })).toEqual(["Crate.jpg", "Void_-_Aiur_Pillar.jpg"]);
-    expect(asked).toEqual([GALLERY_TREE_URL]);
-    expect(git.asked).toEqual([`${GALLERY_GIT_URL} public/doodads/`]);
-    expect(lines.join("\n")).toMatch(/HTTP 404/);
-    const cut = fakeFetch({ [GALLERY_TREE_URL]: JSON.stringify({ truncated: true, tree: [] }) });
-    expect(await galleryFileNames({ fetch: cut.fetch, listGitTree: fakeGit(paths).listGitTree })).toEqual(["Crate.jpg", "Void_-_Aiur_Pillar.jpg"]);
+  it("lists another folder's pictures when asked", async () => {
+    const { fetch } = fakeFetch({ [GALLERY_MANIFEST_URL]: GALLERY });
+    expect(await galleryFileNames({ fetch, folder: "terrain/" })).toEqual(["Dirt.jpg"]);
   });
 
-  it("fails, saying what would help, when neither the API nor git answers", async () => {
-    await expect(galleryFileNames({ fetch: fakeFetch({}).fetch, listGitTree: fakeGit().listGitTree })).rejects.toThrow(/GITHUB_TOKEN.*git/s);
-  });
-
-  it("asks GitHub's API with GITHUB_TOKEN when it is set", async () => {
-    const headers: (string | null)[] = [];
-    const fetch = (async (url: string | URL, init?: RequestInit) => {
-      headers.push(new Headers(init?.headers).get("authorization"));
-      return new Response(GALLERY);
-    }) as typeof globalThis.fetch;
-    await galleryFileNames({ fetch, env: { GITHUB_TOKEN: "t0ken" } });
-    await galleryFileNames({ fetch, env: {} });
-    expect(headers).toEqual(["Bearer t0ken", null]);
+  it("fails, naming the list, when it can't be read, rather than give an empty gallery", async () => {
+    await expect(galleryFileNames({ fetch: fakeFetch({}).fetch })).rejects.toThrow(`Couldn't list the sc2-mapping-reference gallery from ${GALLERY_MANIFEST_URL}: HTTP 404`);
+    await expect(galleryFileNames({ fetch: fakeFetch({ [GALLERY_MANIFEST_URL]: "{}" }).fetch })).rejects.toThrow(/has no files/);
   });
 });
 
@@ -202,16 +165,6 @@ describe("extractCatalogFields", () => {
     // Two files of one name: the first by file name.
     expect(images(["Void_-_Crate.jpg", "Nova_-_Crate.jpg", "Void_-_Aiur_Pillar.jpg"])).toEqual({ AiurPillar: "Void_-_Aiur_Pillar.jpg", Crate: "Nova_-_Crate.jpg" });
   });
-
-  it("gives the same pictures whether the gallery was listed through GitHub's API or with git", async () => {
-    const paths = ["public/doodads/Crate.jpg", "public/doodads/Crate_tn.jpg", "public/doodads/Void_-_Aiur_Pillar.jpg", "public/doodads/Street_Lamp.png", "public/terrain/Dirt.jpg"];
-    const packages = await fetchGameData({ fetch: fakeFetch(GAME_DATA).fetch, packages: ["mods/liberty.sc2mod", "campaigns/void.sc2campaign"] });
-    const doodads = { AiurPillar: { kind: "ruin", variations: 1 }, Crate: { kind: "other", variations: 3 }, CrateStack: { kind: "other", variations: 3 } };
-    const throughApi = await galleryFileNames({ fetch: fakeFetch({ [GALLERY_TREE_URL]: JSON.stringify({ tree: paths.map((path) => ({ path })) }) }).fetch });
-    const throughGit = await galleryFileNames({ fetch: fakeFetch({}).fetch, listGitTree: fakeGit(paths).listGitTree });
-    expect(throughGit).toEqual(throughApi);
-    expect(extractCatalogFields(packages, doodads, throughGit, {})).toEqual(extractCatalogFields(packages, doodads, throughApi, {}));
-  });
 });
 
 describe("extractCatalog", () => {
@@ -226,7 +179,7 @@ describe("extractCatalog", () => {
     const result = await extractCatalog({
       extractedDir: extracted,
       descriptionsFile,
-      fetch: fakeFetch({ ...GAME_DATA, [GALLERY_TREE_URL]: GALLERY }).fetch,
+      fetch: fakeFetch({ ...GAME_DATA, [GALLERY_MANIFEST_URL]: GALLERY }).fetch,
       packages: ["mods/liberty.sc2mod", "campaigns/void.sc2campaign"],
       log: (line) => lines.push(line),
     });
@@ -244,10 +197,10 @@ describe("extractCatalog", () => {
   it("leaves an earlier extraction in place when fetching fails", async () => {
     dir = await mkdtemp(path.join(tmpdir(), "extract-catalog-"));
     const extracted = path.join(dir, "extracted");
-    await extractCatalog({ extractedDir: extracted, fetch: fakeFetch({ ...GAME_DATA, [GALLERY_TREE_URL]: GALLERY }).fetch, packages: ["mods/liberty.sc2mod"] });
+    await extractCatalog({ extractedDir: extracted, fetch: fakeFetch({ ...GAME_DATA, [GALLERY_MANIFEST_URL]: GALLERY }).fetch, packages: ["mods/liberty.sc2mod"] });
     const before = await readFile(path.join(extracted, "doodad-extracted.json"), "utf8");
     const failing = (async () => new Response("busy", { status: 503 })) as unknown as typeof globalThis.fetch;
-    await expect(extractCatalog({ extractedDir: extracted, fetch: failing, listGitTree: fakeGit().listGitTree, packages: ["mods/liberty.sc2mod"] })).rejects.toThrow(/HTTP 503/);
+    await expect(extractCatalog({ extractedDir: extracted, fetch: failing, packages: ["mods/liberty.sc2mod"] })).rejects.toThrow(/HTTP 503/);
     expect(await readFile(path.join(extracted, "doodad-extracted.json"), "utf8")).toBe(before);
     expect(hasExtractedCatalog(extracted)).toBe(true);
   });
@@ -255,7 +208,7 @@ describe("extractCatalog", () => {
   it("isn't taken for a whole extraction when writing one over another is cut short", async () => {
     dir = await mkdtemp(path.join(tmpdir(), "extract-catalog-"));
     const extracted = path.join(dir, "extracted");
-    const options = { extractedDir: extracted, fetch: fakeFetch({ ...GAME_DATA, [GALLERY_TREE_URL]: GALLERY }).fetch, packages: ["mods/liberty.sc2mod"] };
+    const options = { extractedDir: extracted, fetch: fakeFetch({ ...GAME_DATA, [GALLERY_MANIFEST_URL]: GALLERY }).fetch, packages: ["mods/liberty.sc2mod"] };
     await extractCatalog(options);
     // A folder where the last file goes makes the write over it fail, after the first files are in.
     await rm(path.join(extracted, "doodad-extracted.json"));
@@ -269,7 +222,7 @@ describe("extractCatalog", () => {
     dir = await mkdtemp(path.join(tmpdir(), "extract-catalog-"));
     let open = 0;
     let most = 0;
-    const { fetch: answer } = fakeFetch({ ...GAME_DATA, [GALLERY_TREE_URL]: GALLERY });
+    const { fetch: answer } = fakeFetch({ ...GAME_DATA, [GALLERY_MANIFEST_URL]: GALLERY });
     const fetch = (async (url: string | URL, init?: RequestInit) => {
       most = Math.max(most, ++open);
       await new Promise((resolve) => setTimeout(resolve, 5));
@@ -289,7 +242,7 @@ describe("hasExtractedCatalog", () => {
   it("needs the models file too, which rendering reads", async () => {
     dir = await mkdtemp(path.join(tmpdir(), "extract-catalog-"));
     const extracted = path.join(dir, "extracted");
-    await extractCatalog({ extractedDir: extracted, fetch: fakeFetch({ ...GAME_DATA, [GALLERY_TREE_URL]: GALLERY }).fetch, packages: ["mods/liberty.sc2mod"] });
+    await extractCatalog({ extractedDir: extracted, fetch: fakeFetch({ ...GAME_DATA, [GALLERY_MANIFEST_URL]: GALLERY }).fetch, packages: ["mods/liberty.sc2mod"] });
     await rm(path.join(extracted, "doodad-models.json"));
     expect(hasExtractedCatalog(extracted)).toBe(false);
   });

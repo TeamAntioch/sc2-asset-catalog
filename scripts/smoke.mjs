@@ -114,7 +114,7 @@ try {
   if (!narrowed?.cards?.length) throw new Error("The ask gave no cards");
   const ids = narrowed.cards.map((card) => card.id);
   console.log(`"stack of supply crates" gave ${ids.length} cards, first ${ids.slice(0, 5).join(", ")}`);
-  if (!narrowed.cards.some((card) => /raw\.githubusercontent\.com\/TeamAntioch\/sc2-mapping-reference/.test(card.html))) throw new Error("No card links a gallery picture");
+  if (!narrowed.cards.some((card) => /screference\.antioch\.games\/media\/doodads\//.test(card.html))) throw new Error("No card links a gallery picture");
   finder.kill();
 
   // The Music Finder, in the same cache folder: its first start extracts the music ids (the model is there already), with an Audio folder of one made-up file.
@@ -208,7 +208,7 @@ try {
   if (setStatus.finder !== "set-finder") throw new Error(`/status said ${JSON.stringify(setStatus)}`);
   const gallery = await (await fetch(new URL("/cards", setUrl))).json();
   if (gallery.cards?.length !== setCount) throw new Error(`/cards gave ${gallery.cards?.length} cards, not ${setCount}`);
-  if (!gallery.cards.every((card) => /raw\.githubusercontent\.com\/TeamAntioch\/sc2-mapping-reference\/main\/public\/sets\//.test(card.html))) throw new Error("A set's card links no gallery picture");
+  if (!gallery.cards.every((card) => /screference\.antioch\.games\/media\/sets\//.test(card.html))) throw new Error("A set's card links no gallery picture");
   const setPage = await fetch(new URL(`/set/${encodeURIComponent(gallery.cards[0].id)}`, setUrl));
   if (setPage.status !== 200 || !/Plan and overview/.test(await setPage.text())) throw new Error(`/set/${gallery.cards[0].id} answered ${setPage.status}`);
   const setController = new AbortController();

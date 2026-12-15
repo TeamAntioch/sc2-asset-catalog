@@ -9,7 +9,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { runCatalogCli } from "../src/cli.js";
 import { CLIFF_EXTRACTED_FILE, CLIFF_EXTRACTED_INFO_FILE, getCliffSet, readCliffCatalog } from "../src/catalog/cliff-catalog.js";
-import { GALLERY_TREE_URL } from "../src/catalog/extract-catalog.js";
+import { GALLERY_MANIFEST_URL } from "../src/catalog/extract-catalog.js";
 import { extractCliffs, extractCliffSetFields, extractTilesetCliffSets } from "../src/catalog/extract-cliffs.js";
 import { SC2_GAME_DATA_URL } from "../src/catalog/extract-doodads.js";
 import { readTerrainTilesets, terrainTilesetIds, tilesetField } from "../src/catalog/terrain-data.js";
@@ -106,7 +106,7 @@ describe("extractCliffs", () => {
   const table: Record<string, string> = {
     [terrain("mods/core.sc2mod")]: CORE,
     [terrain("mods/liberty.sc2mod")]: LIBERTY,
-    [GALLERY_TREE_URL]: JSON.stringify({ tree: [{ path: "public/cliffs/Dunes_Organic.jpg" }, { path: "public/doodads/Dunes_Manmade.jpg" }] }),
+    [GALLERY_MANIFEST_URL]: JSON.stringify({ files: { "cliffs/Dunes_Organic.jpg": [1, "0"], "doodads/Dunes_Manmade.jpg": [1, "0"] } }),
   };
   const fakeFetch = (async (url: string | URL) => {
     const body = table[String(url)];

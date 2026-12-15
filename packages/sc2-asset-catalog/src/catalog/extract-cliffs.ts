@@ -1,6 +1,6 @@
 // Extracting the cliff sets' fields into the user's cache (docs/adr/0001), as `extract` does the
 // doodads': each tileset's CliffSets from SC2GameData's TerrainData.xml (terrain-data.ts), and each
-// cliff set's picture from the sc2-mapping-reference gallery's public/cliffs list. Written to the
+// cliff set's picture from the sc2-mapping-reference gallery's cliffs, from its media list. Written to the
 // cache folder's extracted/:
 //
 //   cliff-extracted.json       each tileset's cliff sets in order, and each cliff set's tilesets and picture
@@ -15,12 +15,12 @@ import path from "node:path";
 import { writeWhole } from "../util/write-whole.js";
 import { CLIFF_DESCRIPTIONS_PATH, extractedDir as extractedDirOf } from "./catalog-dirs.js";
 import { CLIFF_EXTRACTED_FILE, CLIFF_EXTRACTED_INFO_FILE, cliffSetNaming, type ExtractedCliffs, type ExtractedCliffSet, parseCliffDescriptions } from "./cliff-catalog.js";
-import { type FetchOptions, GALLERY_TREE_URL, galleryFileNames } from "./extract-catalog.js";
+import { type FetchOptions, GALLERY_MANIFEST_URL, galleryFileNames } from "./extract-catalog.js";
 import { SC2_GAME_DATA_URL } from "./extract-doodads.js";
 import { fetchTerrainData, readTerrainTilesets, terrainTilesetIds, tilesetField } from "./terrain-data.js";
 
 /** The gallery's folder of cliff pictures in sc2-mapping-reference. */
-export const CLIFF_GALLERY_FOLDER = "public/cliffs/";
+export const CLIFF_GALLERY_FOLDER = "cliffs/";
 
 /**
  * The gallery's names for cliff sets it names neither by id nor by family and variant: a planet's
@@ -98,7 +98,7 @@ export function extractCliffSetFields(tilesets: Readonly<Record<string, readonly
   return fields;
 }
 
-export type ExtractCliffsOptions = Pick<FetchOptions, "fetch" | "listGitTree" | "packages" | "log"> & {
+export type ExtractCliffsOptions = Pick<FetchOptions, "fetch" | "packages" | "log"> & {
   /** The folder to write to (the cache folder's extracted/ by default). */
   readonly extractedDir?: string;
   /** The descriptions to report unextracted ids of (this package's by default). */
@@ -142,7 +142,7 @@ export async function extractCliffs(options: ExtractCliffsOptions = {}): Promise
   // The info file goes first and comes back last, so an extraction cut short isn't taken for a whole one.
   await rm(path.join(dir, CLIFF_EXTRACTED_INFO_FILE), { force: true });
   await writeWhole(path.join(dir, CLIFF_EXTRACTED_FILE), `${JSON.stringify(extracted, null, 2)}\n`);
-  await writeWhole(path.join(dir, CLIFF_EXTRACTED_INFO_FILE), `${JSON.stringify({ extracted: new Date().toISOString(), source: SC2_GAME_DATA_URL, gallery: GALLERY_TREE_URL, ...counts }, null, 2)}\n`);
+  await writeWhole(path.join(dir, CLIFF_EXTRACTED_INFO_FILE), `${JSON.stringify({ extracted: new Date().toISOString(), source: SC2_GAME_DATA_URL, gallery: GALLERY_MANIFEST_URL, ...counts }, null, 2)}\n`);
   log(`${counts.cliffSets} cliff sets in ${counts.tilesets} tilesets, ${counts.pictured} with a gallery picture -> ${dir}`);
   if (unextracted.length) log(`${unextracted.length} described cliff sets weren't extracted, so they're left out of the catalog: ${unextracted.join(", ")}`);
   return { ...counts, unextracted };

@@ -1,6 +1,6 @@
 // Extracting the catalog's fields into the user's cache (docs/adr/0001): nothing taken from the game
 // ships with this package, so on first start (or with the `extract` command) these are built from
-// SC2Mapster's SC2GameData on GitHub and the sc2-mapping-reference gallery's file list, with no SC2
+// SC2Mapster's SC2GameData on GitHub and the sc2-mapping-reference gallery's media list, with no SC2
 // install needed. Each file is fetched once, all of them at once:
 //
 //   doodads.json           every doodad's rough kind, Editor categories, tilesets, variations and
@@ -12,15 +12,13 @@
 //
 // The descriptions are joined to doodad-extracted.json by id (doodad-catalog.ts).
 
-import { execFile } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
-import { mkdir, mkdtemp, rm } from "node:fs/promises";
-import os from "node:os";
+import { mkdir, rm } from "node:fs/promises";
 import path from "node:path";
-import { promisify } from "node:util";
 
 import { writeWhole } from "../util/write-whole.js";
 import { DOODAD_DESCRIPTIONS_PATH, extractedDir as extractedDirOf } from "./catalog-dirs.js";
+import { GALLERY_MANIFEST_URL } from "./gallery-media.js";
 import { DOODAD_EXTRACTED_FILE, type ExtractedDoodad, parseDoodadDescriptions } from "./doodad-catalog.js";
 import { DOODAD_MODELS_FILE, DOODADS_FILE, type DoodadInfo } from "./doodads.js";
 import {
@@ -38,26 +36,17 @@ import {
 /** The file saying when and from where the catalog was extracted. */
 export const EXTRACTED_INFO_FILE = "extracted.json";
 
-/** The sc2-mapping-reference gallery's file list, from GitHub's API. */
-export const GALLERY_TREE_URL = "https://api.github.com/repos/TeamAntioch/sc2-mapping-reference/git/trees/main?recursive=1";
+export { GALLERY_MANIFEST_URL, GALLERY_MEDIA_URL } from "./gallery-media.js";
 
-/** The gallery's repository, which git lists when the API refuses. */
-export const GALLERY_GIT_URL = "https://github.com/TeamAntioch/sc2-mapping-reference.git";
-
-/** The gallery's folder of doodad pictures in sc2-mapping-reference. */
-export const DOODAD_GALLERY_FOLDER = "public/doodads/";
+/** The gallery's folder of doodad pictures, as the manifest lists it. */
+export const DOODAD_GALLERY_FOLDER = "doodads/";
 
 /** One package's files, as extractDoodads reads them, with its English object strings. */
 export type FetchedPackage = GameDataPackage & { readonly objectStrings?: string };
 
-/** Lists a repository's files under `folder` (its paths from the top, `folder` included). */
-export type ListGitTree = (url: string, folder: string) => Promise<string[]>;
-
 export type FetchOptions = {
   /** The fetch to use (the global one by default); tests pass a fake. */
   readonly fetch?: typeof globalThis.fetch;
-  /** What lists the gallery's files when GitHub's API refuses (git, by default); tests pass a fake. */
-  readonly listGitTree?: ListGitTree;
   /** The SC2GameData packages, in load order (SC2_GAME_DATA_PACKAGES by default). */
   readonly packages?: readonly string[];
   readonly log?: (line: string) => void;
@@ -120,70 +109,32 @@ export function extractDoodadModels(packages: readonly GameDataPackage[], ids: I
   return found;
 }
 
-/** Folder entries of the gallery's listing that are its full-size doodad pictures (not the _tn thumbnails). */
-const isGalleryPicture = (file: string): boolean => !file.includes("/") && file.endsWith(".jpg") && !file.endsWith("_tn.jpg");
+/** Folder entries of the gallery's listing that are its full-size doodad pictures (not the _tn and _md thumbnails). */
+const isGalleryPicture = (file: string): boolean => !file.includes("/") && file.endsWith(".jpg") && !file.endsWith("_tn.jpg") && !file.endsWith("_md.jpg");
 
 /** The pictures in one of the gallery's folders among a listing of the repository's paths. */
 const galleryPictures = (paths: readonly string[], folder: string): string[] =>
   paths.flatMap((file) => (file.startsWith(folder) && isGalleryPicture(file.slice(folder.length)) ? [file.slice(folder.length)] : []));
 
-/** The pictures in one of the gallery's folders as GitHub's API lists the repository. */
-async function treeFileNames(fetch: typeof globalThis.fetch, env: Readonly<Record<string, string | undefined>>, folder: string): Promise<string[]> {
-  const token = env.GITHUB_TOKEN?.trim();
-  const response = await fetch(GALLERY_TREE_URL, { headers: { accept: "application/vnd.github+json", ...(token ? { authorization: `Bearer ${token}` } : {}) } });
-  if (!response.ok) throw new Error(`GitHub's API answered HTTP ${response.status}`);
-  const listing = (await response.json()) as { readonly truncated?: boolean; readonly tree?: readonly { readonly path?: string }[] };
-  if (listing.truncated) throw new Error("GitHub's API cut the listing short");
-  return galleryPictures((listing.tree ?? []).map((entry) => entry.path ?? ""), folder);
-}
-
-const run = promisify(execFile);
-
-/**
- * A repository's files under `folder`, listed by git from a shallow clone with no file contents
- * (a second or so), made in a temporary folder and removed after. Not rate-limited, unlike the API.
- */
-export const gitTreeFiles: ListGitTree = async (url, folder) => {
-  const dir = await mkdtemp(path.join(os.tmpdir(), "sc2-gallery-"));
-  const env = { ...process.env, GIT_TERMINAL_PROMPT: "0" };
-  try {
-    await run("git", ["clone", "--quiet", "--depth", "1", "--filter=blob:none", "--no-checkout", url, dir], { env });
-    const { stdout } = await run("git", ["-C", dir, "ls-tree", "-z", "--name-only", "HEAD", folder], { env, maxBuffer: 64 * 1024 * 1024 });
-    return stdout.split("\0").filter(Boolean);
-  } finally {
-    await rm(dir, { recursive: true, force: true, maxRetries: 3 });
-  }
-};
-
 /**
  * The file names of the pictures in one of the gallery's folders (`folder`, the doodads' by
- * default), sorted: from GitHub's API (with GITHUB_TOKEN when it
- * is set), else, when the API refuses (its limit for unauthenticated calls is 60 an hour per
- * address) or cuts the listing short, as git lists the repository. Both list the files that are
- * there, so both give the same pictures. Throws when neither answers.
+ * default), sorted, from the gallery's media list (GALLERY_MANIFEST_URL). Throws when it can't be
+ * read, rather than give an empty gallery.
  */
 export async function galleryFileNames({
   fetch = globalThis.fetch,
-  listGitTree = gitTreeFiles,
-  env = process.env,
-  log = () => {},
   folder = DOODAD_GALLERY_FOLDER,
-}: Pick<FetchOptions, "fetch" | "listGitTree" | "log"> & { readonly env?: Readonly<Record<string, string | undefined>>; readonly folder?: string } = {}): Promise<string[]> {
-  let files: string[];
+}: Pick<FetchOptions, "fetch"> & { readonly folder?: string } = {}): Promise<string[]> {
+  let listing: { readonly files?: Readonly<Record<string, unknown>> };
   try {
-    files = await treeFileNames(fetch, env, folder);
-  } catch (apiError) {
-    log(`Listing the gallery through GitHub's API failed (${(apiError as Error).message}), so git lists it instead`);
-    try {
-      files = galleryPictures(await listGitTree(GALLERY_GIT_URL, folder), folder);
-    } catch (gitError) {
-      throw new Error(
-        `Couldn't list the sc2-mapping-reference gallery: ${(apiError as Error).message}, and git failed (${(gitError as Error).message.split("\n")[0]}). Set GITHUB_TOKEN, or install git, and try again`,
-        { cause: gitError },
-      );
-    }
+    const response = await fetch(GALLERY_MANIFEST_URL);
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    listing = (await response.json()) as typeof listing;
+  } catch (error) {
+    throw new Error(`Couldn't list the sc2-mapping-reference gallery from ${GALLERY_MANIFEST_URL}: ${(error as Error).message}`, { cause: error });
   }
-  return [...new Set(files)].sort();
+  if (!listing.files) throw new Error(`The sc2-mapping-reference gallery's list (${GALLERY_MANIFEST_URL}) has no files`);
+  return [...new Set(galleryPictures(Object.keys(listing.files), folder))].sort();
 }
 
 /** A name or file name, lower case, letters and digits only. */
@@ -311,7 +262,7 @@ export async function extractCatalog(options: ExtractCatalogOptions = {}): Promi
   await writeWhole(path.join(dir, DOODAD_MODELS_FILE), `${JSON.stringify(models, null, 2)}\n`);
   await writeWhole(path.join(dir, DOODAD_EXTRACTED_FILE), `${JSON.stringify(fields, null, 2)}\n`);
   const counts = { doodads: Object.keys(doodads).length, pictured, models: Object.keys(models).length };
-  await writeWhole(path.join(dir, EXTRACTED_INFO_FILE), `${JSON.stringify({ extracted: new Date().toISOString(), source: SC2_GAME_DATA_URL, gallery: GALLERY_TREE_URL, ...counts }, null, 2)}\n`);
+  await writeWhole(path.join(dir, EXTRACTED_INFO_FILE), `${JSON.stringify({ extracted: new Date().toISOString(), source: SC2_GAME_DATA_URL, gallery: GALLERY_MANIFEST_URL, ...counts }, null, 2)}\n`);
   log(`${counts.doodads} doodads, ${pictured} with a gallery picture, ${counts.models} with a model file -> ${dir}`);
   if (unextracted.length) log(`${unextracted.length} described doodads weren't extracted, so they're left out of the catalog: ${unextracted.join(", ")}`);
   return { ...counts, unextracted };

@@ -111,7 +111,7 @@ describe("searchCliffSets", () => {
 
 describe("cliffPictureUrl", () => {
   it("links the gallery's picture, or its thumbnail", () => {
-    expect(cliffPictureUrl("Bel'Shir_Organic.jpg")).toBe("https://raw.githubusercontent.com/TeamAntioch/sc2-mapping-reference/main/public/cliffs/Bel'Shir_Organic.jpg");
+    expect(cliffPictureUrl("Bel'Shir_Organic.jpg")).toBe("https://screference.antioch.games/media/cliffs/Bel'Shir_Organic.jpg");
     expect(cliffPictureUrl("Agria Manmade.jpg", { thumbnail: true, base: "https://example.com/cliffs/" })).toBe("https://example.com/cliffs/Agria%20Manmade_tn.jpg");
   });
 });
