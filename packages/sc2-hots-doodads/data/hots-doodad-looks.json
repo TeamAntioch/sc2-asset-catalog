@@ -44330,7 +44330,6 @@
         "nature"
       ],
       "biome": [
-        "ice",
         "any"
       ],
       "problems": [
@@ -44852,8 +44851,7 @@
         "nature"
       ],
       "biome": [
-        "any",
-        "ice"
+        "any"
       ],
       "problems": [
         "Draws plain white: the game's files give it no colours"
@@ -45028,8 +45026,7 @@
         "nature"
       ],
       "biome": [
-        "any",
-        "ice"
+        "any"
       ],
       "problems": [
         "Draws plain white: the game's files give it no colours"
@@ -45074,7 +45071,6 @@
         "void"
       ],
       "biome": [
-        "ice",
         "any"
       ],
       "problems": [
@@ -45097,7 +45093,6 @@
         "void"
       ],
       "biome": [
-        "ice",
         "any"
       ],
       "problems": [
@@ -45120,7 +45115,6 @@
         "void"
       ],
       "biome": [
-        "ice",
         "any"
       ],
       "problems": [
@@ -57273,7 +57267,7 @@
         "nature"
       ],
       "biome": [
-        "ice"
+        "any"
       ],
       "problems": [
         "Draws plain white: the game's files give it no colours"
@@ -57664,7 +57658,6 @@
         "mining"
       ],
       "biome": [
-        "ice",
         "rock"
       ],
       "problems": [
