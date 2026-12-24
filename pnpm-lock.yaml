@@ -243,6 +243,15 @@ importers:
         specifier: ^4.0.0
         version: 4.6.7
 
+  packages/sc2-hots-doodads:
+    dependencies:
+      '@team-antioch/sc2-asset-catalog':
+        specifier: workspace:*
+        version: link:../sc2-asset-catalog
+      zod:
+        specifier: ^4.0.0
+        version: 4.6.7
+
   packages/sc2-hots-effects:
     dependencies:
       '@team-antioch/sc2-asset-catalog':
