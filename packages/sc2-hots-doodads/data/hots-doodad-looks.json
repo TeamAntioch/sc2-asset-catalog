@@ -16400,15 +16400,15 @@
       ]
     },
     "storm_doodad_hvh_treasuregoblinvictory": {
-      "name": "Scattered Flying Gold Loot",
-      "look": "tiny gold lumps, coins or nuggets and small trinkets scattered through the air, a shower of treasure or loot burst",
+      "name": "Gold Hoard With Sword and Mace",
+      "look": "a heap of gold coins with gold bead necklaces, a big red sword stuck in it, a pink spiked ball on a bone handle and a horned helmet, spilled treasure",
       "kind": "built",
-      "size": "large",
-      "role": "effect",
+      "size": "medium",
+      "role": "prop",
       "story": [
         "treasure",
-        "celebration",
-        "market"
+        "tomb",
+        "celebration"
       ],
       "biome": [
         "any"
@@ -17727,7 +17727,7 @@
       "name": "Flying Bats",
       "look": "reddish brown bats in flight with spread leathery wings and furry heads, circling over a wide area",
       "kind": "creature",
-      "size": "huge",
+      "size": "small",
       "role": "effect",
       "story": [
         "nature",
@@ -17912,9 +17912,9 @@
     },
     "storm_doodad_kingscrest_bird_flyaway": {
       "name": "Colourful Birds Taking Flight",
-      "look": "small brightly coloured songbirds or parrots in blue, red or yellow that take off and fly away, ambient wildlife",
+      "look": "small round songbirds in bright blue, red or yellow with big orange beaks and large eyes, perched and then flying away, ambient wildlife",
       "kind": "creature",
-      "size": "huge",
+      "size": "tiny",
       "role": "effect",
       "story": [
         "nature",
@@ -17925,9 +17925,6 @@
         "grassland",
         "forest",
         "jungle"
-      ],
-      "problems": [
-        "The bird is tiny in its flight space, so the picture is blurry."
       ],
       "models": [
         {
@@ -22289,9 +22286,9 @@
     },
     "storm_doodad_kingscrest_fish_single": {
       "name": "Single Blue-Finned Fish",
-      "look": "one low-poly fish with a pale green and yellow body, blue fins and forked tail, pointing upward as if leaping",
+      "look": "one low-poly fish with a pale green and yellow body, yellow eyes, blue fins and forked tail, leaping upward as if out of water",
       "kind": "creature",
-      "size": "huge",
+      "size": "tiny",
       "role": "effect",
       "story": [
         "nature",
@@ -24401,22 +24398,20 @@
       ]
     },
     "storm_doodad_kingscrest_ghostship": {
-      "name": "Faint Spectral Green Streaks",
-      "look": "barely visible ghostly effect, a few thin glowing pale green lines and a faint green haze, like the outline of a phantom vessel",
+      "name": "Ghostly Pirate Ship",
+      "look": "a wrecked wooden sailing ship with a torn hull full of holes, ragged black skull-and-crossbones sails, green glowing lanterns and a gold skull figurehead, a ghost ship",
       "kind": "built",
       "size": "huge",
-      "role": "effect",
+      "role": "structure",
       "story": [
-        "magic",
         "harbour",
-        "void"
+        "wreckage",
+        "magic",
+        "treasure"
       ],
       "biome": [
         "coast",
         "any"
-      ],
-      "problems": [
-        "Only faint green streaks show; no solid shape is visible."
       ],
       "models": [
         {
@@ -26993,10 +26988,10 @@
       ]
     },
     "storm_doodad_kingscrest_raven": {
-      "name": "Flying Black Raven",
-      "look": "black bird with spread ragged wings, a raven or crow in flight",
+      "name": "Black Raven",
+      "look": "a black raven or crow with ragged feathers, red eyes and a long pale beak, standing and then taking flight",
       "kind": "creature",
-      "size": "huge",
+      "size": "tiny",
       "role": "prop",
       "story": [
         "nature",
@@ -27008,9 +27003,6 @@
         "any",
         "forest"
       ],
-      "problems": [
-        "It flies far from its own centre, so it is tiny and blocky in the picture"
-      ],
       "models": [
         {
           "file": "Assets/doodads/storm_doodad_kingscrest_raven/storm_doodad_kingscrest_raven.m3"
@@ -27019,9 +27011,9 @@
     },
     "storm_doodad_kingscrest_raven_flyaway": {
       "name": "Black Crow Taking Flight",
-      "look": "a single black crow or raven with ragged dark feathers and a pale beak, flying up and away",
+      "look": "a single black crow or raven with ragged dark feathers, red eyes and a long pale beak, standing and then flying up and away",
       "kind": "creature",
-      "size": "huge",
+      "size": "tiny",
       "role": "effect",
       "story": [
         "nature",
@@ -27031,9 +27023,6 @@
       ],
       "biome": [
         "any"
-      ],
-      "problems": [
-        "It flies far from its own centre, so it is tiny and blocky in the picture"
       ],
       "models": [
         {
@@ -28821,9 +28810,9 @@
     },
     "storm_doodad_kingscrest_seagull_flyaway": {
       "name": "Seagull Taking Flight",
-      "look": "small white seagull with a yellow beak, an animated bird that flies off from the shore or dockside",
+      "look": "a white and grey seagull with a long tan beak, standing and then flying off from the shore or dockside",
       "kind": "creature",
-      "size": "huge",
+      "size": "tiny",
       "role": "effect",
       "story": [
         "harbour",
@@ -28831,9 +28820,6 @@
       ],
       "biome": [
         "coast"
-      ],
-      "problems": [
-        "It flies far from its own centre, so it is tiny and blocky in the picture"
       ],
       "models": [
         {
@@ -37764,7 +37750,7 @@
     },
     "storm_doodad_luxcrypts_harrisonjonesvictory": {
       "name": "Man Climbing Hanging Rope",
-      "look": "a man in blue overalls climbing a long tan rope whose loose end loops across the bottom",
+      "look": "a muscular man in a brown brimmed hat, blue vest and trousers climbing a very long tan rope whose loose end loops at the bottom, an explorer or tomb raider",
       "kind": "creature",
       "size": "huge",
       "role": "prop",
@@ -38301,9 +38287,9 @@
     },
     "storm_doodad_luxoria_falcon_flyaway": {
       "name": "Falcon Taking Flight",
-      "look": "small brown and red bird of prey with a long tail, animated to fly off from its perch",
+      "look": "a small brown and dark red falcon or hawk with a pale belly, hooked beak and gold-edged feathers, standing and then flying off",
       "kind": "creature",
-      "size": "huge",
+      "size": "tiny",
       "role": "effect",
       "story": [
         "nature",
@@ -38313,9 +38299,6 @@
       "biome": [
         "desert",
         "any"
-      ],
-      "problems": [
-        "It flies far from its own centre, so it is tiny and blocky in the picture"
       ],
       "models": [
         {
@@ -59986,9 +59969,9 @@
     },
     "storm_doodad_wintercrest_raven": {
       "name": "Black Bird With Red Head",
-      "look": "black bird like a raven or crow with ragged tail feathers, red head and pale beak, perched or flying",
+      "look": "a blue-black bird like a raven or vulture with a bright red head, long pale beak and ragged tail feathers, standing and then taking flight",
       "kind": "creature",
-      "size": "huge",
+      "size": "tiny",
       "role": "prop",
       "story": [
         "graveyard",
@@ -59998,9 +59981,6 @@
       ],
       "biome": [
         "any"
-      ],
-      "problems": [
-        "It flies far from its own centre, so it is tiny and blocky in the picture"
       ],
       "models": [
         {
@@ -60275,10 +60255,10 @@
       ]
     },
     "storm_doodad_winterveil2015_santavictory": {
-      "name": "Flying Reindeer With Light Trails",
-      "look": "small antlered reindeer figures flying with long pink ribbons of light and a scatter of sparkling snowflakes, a festive winter sky effect",
+      "name": "Flying Reindeer Pulling a Gift Sack",
+      "look": "a saddled reindeer with a glowing red nose flying through the air, a small red-clad figure and a bulging sack of presents and baubles trailing behind it, with pink ribbons of light and snowflakes",
       "kind": "creature",
-      "size": "huge",
+      "size": "medium",
       "role": "effect",
       "story": [
         "celebration",
@@ -60287,9 +60267,6 @@
       "biome": [
         "any",
         "ice"
-      ],
-      "problems": [
-        "The figures are tiny and the trails look like flat pink bands in this still."
       ],
       "models": [
         {
