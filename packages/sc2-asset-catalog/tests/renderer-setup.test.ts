@@ -27,7 +27,7 @@ function fakeMac({ missing = [], arch = "arm64" }: { readonly missing?: readonly
     exists: (file) => (file === XCODE_APP ? !missing.includes("xcode") : existsSync(file)),
     succeeds: async (command, args) => {
       commands.push([command, ...args].join(" "));
-      if (command === "xcrun") return !missing.includes("xcode") && !missing.includes("metal");
+      if (command === "xcrun") return false;
       if (command === "brew") return !missing.includes("brew");
       if (command === "montage") return !missing.includes("imagemagick");
       return true;
@@ -61,19 +61,26 @@ describe("setupRenderer", () => {
   });
 
   it("says each thing that's missing and how to get it, and builds nothing", async () => {
-    const mac = fakeMac({ missing: ["metal", "brew", "imagemagick"] });
+    const mac = fakeMac({ missing: ["brew", "imagemagick"] });
     const error = await setupRenderer(options(mac.system)).catch((caught: unknown) => String(caught));
-    expect(error).toMatch(/xcodebuild -downloadComponent MetalToolchain/);
     expect(error).toMatch(/Homebrew.*https:\/\/brew\.sh/);
     expect(error).toMatch(/brew install imagemagick/);
     expect(error).not.toMatch(/App Store/);
     expect(mac.builds).toEqual([]);
   });
 
-  it("asks for Xcode itself when it isn't installed, before its Metal toolchain", async () => {
+  it("asks for Xcode when it isn't installed", async () => {
     const error = await setupRenderer(options(fakeMac({ missing: ["xcode"] }).system)).catch((caught: unknown) => String(caught));
     expect(error).toMatch(/Xcode.*App Store/);
-    expect(error).not.toMatch(/MetalToolchain/);
+  });
+
+  it("builds without Xcode's Metal toolchain, as the viewer is built with Metal off", async () => {
+    const mac = fakeMac();
+    await setupRenderer(options(mac.system));
+    expect(mac.commands.filter((command) => command.includes("metal"))).toEqual([]);
+    const script = await readFile(BUILD_SCRIPT, "utf8");
+    expect(script).toContain("-DWDX_ENABLE_METAL=OFF");
+    expect(script).not.toContain("metal -v");
   });
 
   it("refuses an Intel Mac, and Windows and Linux, saying rendering isn't supported there yet", async () => {

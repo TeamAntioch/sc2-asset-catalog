@@ -126,7 +126,7 @@ This step is optional, and only tried on macOS. It needs:
 
 - An Apple silicon Mac.
 - StarCraft II installed. It is looked for in `/Applications/StarCraft II`; name another folder with `--sc2 <folder>` or `SC2_ASSET_CATALOG_SC2_PATH`.
-- Xcode, from the App Store, with its Metal toolchain (`xcodebuild -downloadComponent MetalToolchain`, about 840 MB). Command Line Tools alone aren't enough.
+- Xcode, from the App Store. Command Line Tools alone aren't enough.
 - [Homebrew](https://brew.sh), and ImageMagick (`brew install imagemagick`), whose `montage` builds the sheets.
 
 First build the renderer, once:
@@ -135,7 +135,7 @@ First build the renderer, once:
 npx @team-antioch/sc2-asset-catalog setup-renderer
 ```
 
-It checks for the above and says what's missing and how to get it. Then it builds the [WhiteoutFlakes](https://github.com/FernandoS27/WhiteoutFlakes) model viewer from source into the cache folder's `whiteoutflakes/`, installing cmake, ninja, vulkan-loader and molten-vk with Homebrew. It records the viewer's path in your config folder (`renderer.json`, beside the Jev key). The build took about 3 minutes on an M1 Max, plus the downloads. Running it again skips the steps already done.
+It checks for the above and says what's missing and how to get it. Then it builds the [WhiteoutFlakes](https://github.com/FernandoS27/WhiteoutFlakes) model viewer from source into the cache folder's `whiteoutflakes/`, installing cmake, ninja, vulkan-loader and molten-vk with Homebrew. It records the viewer's path in your config folder (`renderer.json`, beside the Jev key). The build took about 3 minutes on an M1 Max, plus the downloads. Running it again skips the steps already done, and rebuilds a viewer that lacks the build script's patch (0.8.0 and earlier: dark shadows came out as black and coloured blotches). `render` then draws your doodads again by itself.
 
 Then render, for every doodad or only the ids you name:
 
@@ -245,7 +245,7 @@ New and better descriptions, Doodad Uses and music listening notes are welcome: 
 
 - The code is under the [MIT License](LICENSE).
 - The doodad descriptions (`packages/sc2-asset-catalog/data/doodad-descriptions.json`), the cliff set descriptions (`packages/sc2-asset-catalog/data/cliff-descriptions.json`), the terrain texture descriptions (`packages/sc2-asset-catalog/data/texture-descriptions.json`), the Doodad Uses (`packages/sc2-asset-catalog/data/doodad-uses/`), the music listening notes (`packages/sc2-asset-catalog/data/music-notes.json`), the cinematic set looks (`packages/sc2-asset-catalog/data/set-looks.json`), the effect looks (`packages/sc2-asset-catalog/data/effect-looks.json`), the Heroes of the Storm effect looks (`packages/sc2-hots-effects/data/hots-effect-looks.json`) and the Heroes of the Storm doodad looks (`packages/sc2-hots-doodads/data/hots-doodad-looks.json`) are under [CC BY 4.0](LICENSE-DATA). Attribute as "SC2 doodad descriptions, Doodad Uses, music listening notes, set looks, effect looks, HotS effect looks and HotS doodad looks from sc2-asset-catalog, CC BY 4.0".
-- The built-in renderer runs [WhiteoutFlakes](https://github.com/FernandoS27/WhiteoutFlakes) by Fernando Sahmkow, under the BSD 3-Clause License. `setup-renderer` builds it from its source, and none of its code ships in the packages. Its notice is in [THIRD-PARTY-NOTICES.md](packages/sc2-asset-catalog/THIRD-PARTY-NOTICES.md).
+- The built-in renderer runs [WhiteoutFlakes](https://github.com/FernandoS27/WhiteoutFlakes) by Fernando Sahmkow, under the BSD 3-Clause License. `setup-renderer` builds it from its source, and the packages carry none of its code beyond the few lines quoted in a one-word patch. Its notice is in [THIRD-PARTY-NOTICES.md](packages/sc2-asset-catalog/THIRD-PARTY-NOTICES.md).
 
 ## Releasing
 
