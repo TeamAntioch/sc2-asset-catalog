@@ -188,7 +188,7 @@ It narrows and ranks as the other finders do, over the sets' **looks**: our word
 - **Linux:** CI-tested.
 - **Windows:** CI-tested, and tried by hand on Windows 11 on ARM64 (login, Jev ranking, logout and extract included). Rendering isn't supported on Windows yet.
 
-CI runs the unit tests and a clean-folder start of the Finder on Windows, macOS and Linux for every change.
+CI runs the unit tests and a clean-folder start of the Finder on Windows and Linux for every change, and on macOS once a day.
 
 ## Using the library
 
