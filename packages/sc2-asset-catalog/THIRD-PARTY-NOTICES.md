@@ -5,7 +5,8 @@
 The built-in renderer (`src/catalog/whiteoutflakes.ts`, `src/catalog/whiteoutflakes-frames.ts`) runs the
 [WhiteoutFlakes](https://github.com/FernandoS27/WhiteoutFlakes) model viewer, and
 `scripts/build-whiteoutflakes.sh` builds it from its source at commit d2756ce, with build settings taken
-from its CI. No WhiteoutFlakes code ships in this package. Its export recipe, its settings file and
+from its CI. The only WhiteoutFlakes code in this package is the few lines quoted in
+`scripts/vulkan-resize-srgb.patch`, a one-word fix the build script applies to that source. Its export recipe, its settings file and
 its command line are used as WhiteoutFlakes documents and reads them, and the build script carries its
 build pins, so its licence and AI-derived works notice are kept here:
 
