@@ -1,6 +1,6 @@
 {
   "name": "@team-antioch/sc2-hots-doodads",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Heroes of the Storm's doodad models described in words, for StarCraft II map makers: what each looks like, written from renders of it, by doodad family.",
   "keywords": [
     "starcraft",
