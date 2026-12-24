@@ -1,5 +1,12 @@
 # @team-antioch/sc2-finder-kit
 
+## 0.8.1
+
+### Patch Changes
+
+- Updated dependencies [6d3f912]
+  - @team-antioch/sc2-asset-catalog@0.8.1
+
 ## 0.8.0
 
 ### Patch Changes
