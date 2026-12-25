@@ -25,7 +25,7 @@
 //     (extract-decals.ts). Needs `extract` first.
 //
 //   sc2-asset-catalog setup-renderer [--cache <folder>]
-//     macOS: checks for Xcode (with its Metal toolchain), Homebrew and ImageMagick, builds the
+//     macOS: checks for Xcode, Homebrew and ImageMagick, builds the
 //     WhiteoutFlakes viewer into the cache folder and records where it is (renderer-setup.ts).
 //
 //   sc2-asset-catalog render [doodad ids…] [--viewer <app>] [--sc2 <folder>] [--renderer <module>] [--cache <folder>] [--jobs n] [--force]

@@ -2,16 +2,20 @@
 # Builds the WhiteoutFlakes model viewer (github.com/FernandoS27/WhiteoutFlakes, BSD-3-Clause; see
 # THIRD-PARTY-NOTICES.md), which the built-in renderer draws doodads with. `sc2-asset-catalog
 # setup-renderer` checks for what it needs, then runs it. Vulkan through MoltenVK only: its Metal
-# backend renders black on macOS 27. Apple silicon only.
+# backend renders black on macOS 27. Apple silicon only. It carries one patch,
+# vulkan-resize-srgb.patch: a resized window keeps its sRGB format, without which exported pictures
+# lose their dark tones.
 #
 #   scripts/build-whiteoutflakes.sh <dir>     # setup-renderer passes <cache folder>/whiteoutflakes
 #
-# Needs Xcode (with `xcodebuild -downloadComponent MetalToolchain`) and Homebrew. Re-running
-# skips the steps that are already done. The app lands at <dir>/stage/WhiteoutFlakes.app.
+# Needs Xcode (not its Metal toolchain, as Metal is off) and Homebrew. Re-running skips the steps
+# that are already done, and patches and rebuilds a viewer built before the patch. The app lands at
+# <dir>/stage/WhiteoutFlakes.app.
 set -euo pipefail
 
 mkdir -p "${1:?usage: build-whiteoutflakes.sh <dir>}"
 DIR="$(cd "$1" && pwd)"
+PATCH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/vulkan-resize-srgb.patch"
 # Pins proven together on macOS 27.2 / Xcode 27.1 (2026-10-27). Newer Slang rejects the bundled
 # WC3 shaders; the headers match the LunarG SDK upstream CI uses.
 WF_COMMIT=d2756ce
@@ -20,10 +24,6 @@ VULKAN_HEADERS_TAG=v1.4.341
 VMA_TAG=v3.3.0
 
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
-if ! xcrun --sdk macosx metal -v >/dev/null 2>&1; then
-  echo "Xcode's Metal toolchain is missing; run: xcodebuild -downloadComponent MetalToolchain" >&2
-  exit 1
-fi
 brew list cmake ninja vulkan-loader molten-vk >/dev/null 2>&1 || brew install cmake ninja vulkan-loader molten-vk
 
 cd "$DIR"
@@ -35,6 +35,14 @@ if [[ ! -f src/.checkout-done ]]; then
   git -C src checkout -q "$WF_COMMIT"
   git -C src submodule update --init --recursive --depth 1
   touch src/.checkout-done
+fi
+
+# Outside the clone step, so a src from before the patch gets it too, and the build below recompiles
+# what it changed. Once upstream has the fix, delete the patch and this step and move WF_COMMIT; an
+# existing src stays at the old commit, so that change has to move it as well.
+if ! git -C src apply --check --reverse "$PATCH" 2>/dev/null; then
+  git -C src apply "$PATCH"
+  echo "Patched src with $(basename "$PATCH")"
 fi
 
 if [[ ! -x slang/bin/slangc ]]; then

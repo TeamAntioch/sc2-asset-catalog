@@ -11,7 +11,8 @@
       "@team-antioch/sc2-set-finder",
       "@team-antioch/sc2-effect-finder",
       "@team-antioch/sc2-unit-finder",
-      "@team-antioch/sc2-hots-effects"
+      "@team-antioch/sc2-hots-effects",
+      "@team-antioch/sc2-hots-doodads"
     ]
   ],
   "linked": [],

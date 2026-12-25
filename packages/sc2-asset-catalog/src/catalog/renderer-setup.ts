@@ -2,7 +2,7 @@
 // runs: the WhiteoutFlakes viewer and the StarCraft II install it reads models from.
 //
 // Setup builds the viewer from source on an Apple silicon Mac with scripts/build-whiteoutflakes.sh,
-// which needs Xcode with its Metal toolchain and Homebrew. It checks for those first and says what's
+// which needs Xcode and Homebrew. It checks for those first and says what's
 // missing and how to get it, then builds into the cache folder's whiteoutflakes/ (the script skips
 // the steps already done) and records the viewer's path in renderer.json in the config folder.
 // Rendering isn't supported on Windows or Linux yet.
@@ -41,7 +41,7 @@ export type SetupSystem = {
   readonly arch: string;
   readonly exists: (file: string) => boolean;
   /** Whether a command runs and exits 0. */
-  readonly succeeds: (command: string, args: readonly string[], env?: Readonly<Record<string, string>>) => Promise<boolean>;
+  readonly succeeds: (command: string, args: readonly string[]) => Promise<boolean>;
   /** Runs the build script into `dir`, its output shown as it goes; rejects when it fails. */
   readonly build: (script: string, dir: string) => Promise<void>;
 };
@@ -51,9 +51,9 @@ export const thisMachine: SetupSystem = {
   platform: process.platform,
   arch: process.arch,
   exists: existsSync,
-  succeeds: (command, args, env) =>
+  succeeds: (command, args) =>
     new Promise((resolve) => {
-      execFile(command, [...args], { env: { ...process.env, ...env }, timeout: 60_000 }, (error) => resolve(!error));
+      execFile(command, [...args], { timeout: 60_000 }, (error) => resolve(!error));
     }),
   build: (script, dir) =>
     new Promise((resolve, reject) => {
@@ -76,11 +76,8 @@ export function checkRenderPlatform(platform: NodeJS.Platform, arch: string): vo
 /** What setup needs that this Mac lacks, each with how to get it. */
 async function missingTools(system: SetupSystem): Promise<string[]> {
   const missing: string[] = [];
-  const developerDir = path.join(XCODE_APP, "Contents", "Developer");
   if (!system.exists(XCODE_APP)) {
     missing.push(`Xcode, at ${XCODE_APP}: install it from the App Store (https://apps.apple.com/app/xcode/id497799835) and open it once. Command Line Tools alone aren't enough.`);
-  } else if (!(await system.succeeds("xcrun", ["--sdk", "macosx", "metal", "-v"], { DEVELOPER_DIR: developerDir }))) {
-    missing.push("Xcode's Metal toolchain: run `xcodebuild -downloadComponent MetalToolchain` (about 840 MB, no sudo).");
   }
   if (!(await system.succeeds("brew", ["--version"]))) missing.push("Homebrew: install it from https://brew.sh (the build installs cmake, ninja, vulkan-loader and molten-vk with it).");
   if (!(await system.succeeds("montage", ["-version"]))) missing.push("ImageMagick, whose `montage` builds the sheets from the renders: run `brew install imagemagick`.");

@@ -157,6 +157,18 @@ Nothing read from the model goes in a look: its animations, emitters, textures a
 
 The one rule is stricter here, because every path names a hero and often an ability and a battleground: no hero, no ability written as a name, no place, no game or story. Write "a ring of green fire", never the ability's name.
 
+## Fixing a Heroes of the Storm doodad look
+
+`packages/sc2-hots-doodads/data/hots-doodad-looks.json` holds a look for each family of Heroes of the Storm's doodad models: every model whose file name is the same less its `_00` number. It has the fields of a doodad description (above), and:
+
+| Field | What goes in it |
+| --- | --- |
+| `name` | A plain title a mapper would give it, 2 to 5 words. The id is the game's file name. |
+| `problems` | What its pictures get wrong, if anything. |
+| `models` | Each model's path, with a `note` of what sets it apart from the others. |
+
+Check it against the [gallery's pictures](https://screference.antioch.games/hots-doodads). The one rule holds here too: many file names carry a battleground's or a hero's name, and the words never do. Keep the ids in order and the two-space indentation.
+
 ## Checking your change
 
 ```sh

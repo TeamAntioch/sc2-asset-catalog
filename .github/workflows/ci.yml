@@ -1,9 +1,21 @@
 name: CI
 
+# Linux and Windows run for every pull request and push to main. macOS runs once a day on main, and by
+# hand for a branch that needs it: `gh workflow run CI --ref <branch>`.
+#
+# GitHub is short of arm64 macOS runners: it cancels a job that gets none in 15 minutes, which failed
+# most runs in December 2026 with no test run (actions/runner-images#15291). The daily run starts when
+# they should be less busy. The Intel labels (macos-15-intel, macos-26-intel) are no way round it:
+# onnxruntime-node, which the finders embed with, has no Intel macOS build.
+# To go back to macOS on every change, put macos-latest in the matrix's second list.
+
 on:
   push:
     branches: [main]
   pull_request:
+  schedule:
+    - cron: "17 9 * * *"
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -14,7 +26,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON((github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '["macos-latest"]' || '["ubuntu-latest", "windows-latest"]') }}
     runs-on: ${{ matrix.os }}
     # Turborepo's Remote Cache on Vercel. Pull requests from forks get no secrets, so they build
     # everything with no cache.
