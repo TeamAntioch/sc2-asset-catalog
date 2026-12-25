@@ -43,6 +43,7 @@
     "data/music-notes.json",
     "data/set-looks.json",
     "data/effect-looks.json",
+    "data/unit-looks.json",
     "scripts/build-whiteoutflakes.sh",
     "LICENSE",
     "LICENSE-DATA",

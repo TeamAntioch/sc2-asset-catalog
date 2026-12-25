@@ -267,6 +267,15 @@ importers:
         specifier: workspace:*
         version: link:../sc2-finder-kit
 
+  packages/sc2-unit-finder:
+    dependencies:
+      '@team-antioch/sc2-asset-catalog':
+        specifier: workspace:*
+        version: link:../sc2-asset-catalog
+      '@team-antioch/sc2-finder-kit':
+        specifier: workspace:*
+        version: link:../sc2-finder-kit
+
 packages:
 
   '@babel/runtime@7.29.14':

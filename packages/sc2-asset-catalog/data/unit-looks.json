@@ -1,0 +1,1363 @@
+{
+  "about": "StarCraft II's units, described in our own words: each look was written by an agent from frames of the unit filmed in the game on plain ground (sc2-adjutant's unit tour), and says what it looks like, how it attacks and how it dies. A key is the unit's id in the game's data, or a Skin's after a dot; nothing else here is extracted from the game. They were filmed as a red player, so a look says team colour for the parts that take the player's. The pictures are in sc2-mapping-reference, in its units media folder.",
+  "units": {
+    "AlarakCoop": {
+      "body": "humanoid",
+      "look": "A tall, sinister alien warrior in dark spiked armour with a horned headdress, a long team-colour skirt trimmed in metal and glowing red blades of energy at both wrists, over a faint red glow.",
+      "colors": [
+        "dark grey",
+        "black",
+        "red"
+      ],
+      "size": "large",
+      "attack": "Lunges and slashes with red energy blades.",
+      "death": "Rises in a shower of red sparks and disappears.",
+      "facets": [
+        "dark lord",
+        "horned",
+        "energy blades",
+        "robe",
+        "sinister",
+        "alien warrior",
+        "red glow",
+        "spiked armour",
+        "cult leader"
+      ],
+      "suits": [
+        "villain",
+        "dark ruler",
+        "duel",
+        "boss"
+      ],
+      "confidence": "medium",
+      "problems": [
+        "The skirt may be the player's colour or its own red: it was filmed as a red player."
+      ]
+    },
+    "Baneling": {
+      "body": "insect",
+      "look": "A small crawling bug with a swollen, glowing yellow-green sac for a back, orange blisters held under bony ribs, and a tiny toothy head on short clawed legs.",
+      "colors": [
+        "green",
+        "orange",
+        "brown"
+      ],
+      "size": "small",
+      "attack": "Runs in and explodes in a big splash of bright green acid, leaving a green stain.",
+      "death": "Bursts into green acid; it dies by attacking.",
+      "facets": [
+        "suicide bomber",
+        "acid",
+        "green",
+        "swollen sac",
+        "explosive",
+        "bug",
+        "glowing",
+        "blister"
+      ],
+      "suits": [
+        "living bomb",
+        "suicide attack",
+        "breach a wall",
+        "acid trap"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Barracks": {
+      "body": "building",
+      "look": "A bulky military building on four round feet, with two big team-colour blocks either side of a grey central tower, black vents and antennas on top and bands of white light.",
+      "colors": [
+        "dark grey",
+        "black",
+        "orange",
+        "white"
+      ],
+      "size": "huge",
+      "death": "Explodes in white flashes and then a huge fireball.",
+      "facets": [
+        "military building",
+        "base",
+        "feet",
+        "antennas",
+        "vents",
+        "factory",
+        "lights",
+        "troop training"
+      ],
+      "suits": [
+        "military base",
+        "outpost",
+        "garrison",
+        "objective to destroy"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "BarracksFlying": {
+      "body": "building",
+      "look": "A bulky military building hovering off the ground with its feet tucked under, showing two large round thrusters at the back, team-colour blocks, black vents and bands of white light.",
+      "colors": [
+        "dark grey",
+        "black",
+        "orange",
+        "white"
+      ],
+      "size": "huge",
+      "death": "Explodes in the air in white flashes and a huge fireball.",
+      "facets": [
+        "flying building",
+        "hovering",
+        "thrusters",
+        "lifted off",
+        "relocating base",
+        "military"
+      ],
+      "suits": [
+        "evacuation",
+        "moving base",
+        "dropping into place",
+        "retreat"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Battlecruiser": {
+      "body": "ship",
+      "look": "A massive capital warship with a heavy hammer-shaped bow, a tall bridge tower, gun pods on struts at its sides, orange lit slits and three glowing engines.",
+      "colors": [
+        "dark grey",
+        "orange"
+      ],
+      "size": "huge",
+      "attack": "Fires rapid red laser bolts from the bow.",
+      "death": "Tears apart in several fiery explosions and drops large chunks of hull.",
+      "facets": [
+        "warship",
+        "capital ship",
+        "spaceship",
+        "hammerhead",
+        "engines",
+        "lasers",
+        "flagship",
+        "flying"
+      ],
+      "suits": [
+        "flagship",
+        "fleet",
+        "orbital assault",
+        "boss ship"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Carrier": {
+      "body": "ship",
+      "look": "A long, smooth golden warship with sweeping curved hull plates, sharp prongs at the stern, team-colour inner parts and glowing blue lights and vents.",
+      "colors": [
+        "gold",
+        "blue"
+      ],
+      "size": "huge",
+      "attack": "Launches a swarm of tiny golden fighters that fly out and shoot.",
+      "death": "Breaks into golden hull pieces in a blue burst of energy.",
+      "facets": [
+        "warship",
+        "capital ship",
+        "golden",
+        "curved",
+        "drones",
+        "interceptors",
+        "alien fleet",
+        "flying",
+        "elegant"
+      ],
+      "suits": [
+        "alien fleet",
+        "flagship",
+        "sky battle",
+        "escort target"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Colossus": {
+      "body": "walker",
+      "look": "A towering golden machine on long, thin, jointed legs, with a small egg-shaped body, pointed fins, team-colour panels and blue glowing joints.",
+      "colors": [
+        "gold",
+        "blue"
+      ],
+      "size": "huge",
+      "attack": "Sweeps twin orange heat beams across the ground.",
+      "death": "Sparks blue at the top, then goes up in a blue-white explosion.",
+      "facets": [
+        "tripod",
+        "stilts",
+        "long legs",
+        "war machine",
+        "towering",
+        "heat ray",
+        "golden",
+        "giant walker"
+      ],
+      "suits": [
+        "war of the worlds",
+        "giant war machine",
+        "boss walker",
+        "alien invasion"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "DehakaCoop": {
+      "body": "beast",
+      "look": "A large two-legged reptile like a dinosaur, with muscular blue-grey limbs, a rough grey armoured back lined with spikes, a wide toothy jaw, clawed hands and a thick tail.",
+      "colors": [
+        "blue-grey",
+        "grey",
+        "bone"
+      ],
+      "size": "large",
+      "attack": "Lunges down and bites and claws.",
+      "death": "Digs down through a ring of broken rock and disappears underground.",
+      "facets": [
+        "dinosaur",
+        "lizard",
+        "reptile",
+        "two legs",
+        "jaws",
+        "claws",
+        "predator",
+        "primal",
+        "tail"
+      ],
+      "suits": [
+        "pack leader",
+        "apex predator",
+        "monster boss",
+        "playable hero"
+      ],
+      "confidence": "high",
+      "problems": [
+        "It grows and changes shape as it levels: these pictures show its first shape only."
+      ]
+    },
+    "FenixCoop": {
+      "body": "walker",
+      "look": "A big white robotic warrior that leans on long heavy arms like a gorilla, with smooth rounded plates, teal insets and a high collar with an orange glowing coil behind its head.",
+      "colors": [
+        "white",
+        "silver",
+        "teal",
+        "orange"
+      ],
+      "size": "large",
+      "attack": "Strikes close up with its heavy arms and a flash of blue.",
+      "death": "Slumps in sparks and flame, then blows apart, leaving a scorched crater.",
+      "facets": [
+        "robot",
+        "white armour",
+        "android",
+        "gorilla stance",
+        "glowing coil",
+        "heavy",
+        "alien machine",
+        "construct"
+      ],
+      "suits": [
+        "robot champion",
+        "guardian",
+        "awakened machine",
+        "playable hero"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Ghost": {
+      "body": "humanoid",
+      "look": "A slim armoured sniper in a white and black suit with a full helmet and red visor, a pack on the back connected by a hose, and a very long rifle held upright.",
+      "colors": [
+        "white",
+        "black",
+        "grey"
+      ],
+      "size": "medium",
+      "attack": "Kneels slightly and fires a long rifle with a thin red sight beam.",
+      "death": "Drops to the ground and lies still beside the rifle.",
+      "facets": [
+        "sniper",
+        "rifle",
+        "stealth",
+        "assassin",
+        "helmet",
+        "special agent",
+        "infantry",
+        "spy"
+      ],
+      "suits": [
+        "assassin",
+        "infiltrator",
+        "sniper post",
+        "elite agent"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Goliath": {
+      "body": "walker",
+      "look": "A two-legged war machine with bird-like legs, a team-colour cockpit with a black canopy and a star-studded blue stripe, boxy missile racks on its shoulders and twin guns for arms.",
+      "colors": [
+        "grey"
+      ],
+      "size": "large",
+      "attack": "Fires both arm guns with yellow muzzle flashes.",
+      "death": "Explodes in a round fireball and scatters small parts.",
+      "facets": [
+        "mech",
+        "walker",
+        "two legs",
+        "guns",
+        "missile rack",
+        "cockpit",
+        "robot",
+        "stars stripe"
+      ],
+      "suits": [
+        "mech patrol",
+        "heavy support",
+        "mercenaries",
+        "base guard"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Hatchery": {
+      "body": "building",
+      "look": "A fleshy living mound rising to a clawed opening at the top, with ribbed tubes running down its sides, big curved bone tusks around its base and glowing orange blisters, on a wide patch of rough grey growth.",
+      "colors": [
+        "purple",
+        "pink",
+        "brown",
+        "bone"
+      ],
+      "size": "huge",
+      "death": "Bursts in a tall fountain of blood and sinks into a gory ruin.",
+      "facets": [
+        "hive",
+        "nest",
+        "living building",
+        "organic",
+        "flesh",
+        "tusks",
+        "tubes",
+        "alien nest",
+        "slime ground"
+      ],
+      "suits": [
+        "alien nest",
+        "main hive",
+        "infestation",
+        "target to destroy"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Hercules": {
+      "body": "ship",
+      "look": "A big blocky cargo ship with a long rounded hull, a wide square nose, hull number 1 on top, stubby engine wings with red lights and several bright yellow engines.",
+      "colors": [
+        "light grey",
+        "beige",
+        "orange"
+      ],
+      "size": "huge",
+      "death": "Vanishes in a few small flashes and a puff of fire, leaving nothing behind.",
+      "facets": [
+        "cargo ship",
+        "transport",
+        "freighter",
+        "dropship",
+        "bulky",
+        "engines",
+        "spaceship",
+        "flying",
+        "hauler"
+      ],
+      "suits": [
+        "evacuation",
+        "troop transport",
+        "escort mission",
+        "supply run"
+      ],
+      "confidence": "high",
+      "problems": [
+        "Its death shows almost nothing: the ship disappears at once."
+      ]
+    },
+    "Hydralisk": {
+      "body": "serpent",
+      "look": "An upright, snake-bodied creature with a team-colour coiled tail lined with spikes, a long armoured brown head crest, a fanged mouth and two scythe-like arms.",
+      "colors": [
+        "brown",
+        "tan",
+        "bone"
+      ],
+      "size": "medium",
+      "attack": "Flares its crest and shoots thin spines.",
+      "death": "Collapses in a cloud of blood into a heap of bone and flesh.",
+      "facets": [
+        "snake",
+        "serpent",
+        "scythe arms",
+        "crest",
+        "spines",
+        "fangs",
+        "upright",
+        "ranged monster"
+      ],
+      "suits": [
+        "ranged monster",
+        "nest guard",
+        "stalking predator",
+        "swarm"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "InfestedStukovCoop": {
+      "body": "humanoid",
+      "look": "A bearded human officer in a peaked cap and long dark military coat with red trim, one arm swollen into a red fleshy claw with bone horns growing from the shoulder, standing in a violet glow.",
+      "colors": [
+        "black",
+        "red",
+        "pink",
+        "purple"
+      ],
+      "size": "medium",
+      "attack": "Reaches out with the mutated arm and hurls a burst of violet and blue spores.",
+      "death": "Doubles over and falls flat on the ground.",
+      "facets": [
+        "officer",
+        "mutant arm",
+        "infested",
+        "peaked cap",
+        "coat",
+        "captain",
+        "claw",
+        "violet glow",
+        "half human"
+      ],
+      "suits": [
+        "mutated commander",
+        "villain",
+        "plague leader",
+        "playable hero"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "K5Kerrigan": {
+      "body": "humanoid",
+      "look": "A slim human woman in a tight pale grey bodysuit with light armour pieces and long brown dreadlocks in a ponytail, standing in a warm orange glow on the ground.",
+      "colors": [
+        "light grey",
+        "white",
+        "brown",
+        "orange"
+      ],
+      "size": "medium",
+      "attack": "Thrusts out a hand and strikes with crackling violet lightning.",
+      "death": "Sinks down and lies on the ground.",
+      "facets": [
+        "woman",
+        "human",
+        "bodysuit",
+        "dreadlocks",
+        "ponytail",
+        "psychic",
+        "lightning",
+        "orange glow"
+      ],
+      "suits": [
+        "psychic heroine",
+        "special agent",
+        "escaped test subject",
+        "playable hero"
+      ],
+      "confidence": "high",
+      "problems": [
+        "This id shows its default model; in play its look may change with upgrades."
+      ]
+    },
+    "KarakMale": {
+      "body": "beast",
+      "look": "A two-legged bird-like animal with a slate-blue and purple body, a big orange-red fan crest and throat around a cream beak, a tall curved tail and thin red legs.",
+      "colors": [
+        "purple",
+        "blue",
+        "orange",
+        "red",
+        "cream"
+      ],
+      "size": "medium",
+      "death": "Bursts into blood and scattered pieces.",
+      "facets": [
+        "bird",
+        "ostrich",
+        "crest",
+        "beak",
+        "colourful",
+        "wildlife",
+        "animal",
+        "critter",
+        "runner"
+      ],
+      "suits": [
+        "wildlife",
+        "jungle",
+        "colourful animals",
+        "ambient life"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Kerrigan": {
+      "body": "humanoid",
+      "look": "A woman with a carapace-covered body, hair like thick spiny tendrils and a pair of huge skeletal wings of jointed bone rising high over her back, wreathed in an orange glow.",
+      "colors": [
+        "brown",
+        "bone",
+        "orange"
+      ],
+      "size": "large",
+      "attack": "Strikes at close range with her bony wings.",
+      "death": "Staggers, folds and lies on the ground.",
+      "facets": [
+        "woman",
+        "bone wings",
+        "skeletal",
+        "monster queen",
+        "infested",
+        "claws",
+        "tendrils",
+        "winged",
+        "villain"
+      ],
+      "suits": [
+        "monster queen",
+        "boss",
+        "infested ruler",
+        "playable hero"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Lair": {
+      "body": "building",
+      "look": "A tall fleshy living mound wrapped in layered brown plates, crowned with curved claws, ringed by large ridged bone tusks, with purple tentacles waving from tubes at its base, on a wide patch of rough grey growth.",
+      "colors": [
+        "purple",
+        "brown",
+        "bone"
+      ],
+      "size": "huge",
+      "death": "Bursts in a tall fountain of blood and collapses into a gory ruin.",
+      "facets": [
+        "hive",
+        "nest",
+        "living building",
+        "organic",
+        "tentacles",
+        "tusks",
+        "armoured",
+        "alien nest",
+        "tall"
+      ],
+      "suits": [
+        "grown hive",
+        "alien stronghold",
+        "infestation",
+        "late target"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Lyote": {
+      "body": "beast",
+      "look": "A small, lean dog-like animal with orange-tan fur, glowing cream stripes across its back, a striped tail, long swept-back horns and short spines on its neck.",
+      "colors": [
+        "orange",
+        "tan",
+        "cream"
+      ],
+      "size": "small",
+      "death": "Bursts into blood and scattered pieces.",
+      "facets": [
+        "dog",
+        "fox",
+        "hyena",
+        "horned",
+        "striped",
+        "wildlife",
+        "animal",
+        "critter",
+        "small"
+      ],
+      "suits": [
+        "wildlife",
+        "desert animals",
+        "pet",
+        "ambient life"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Marine": {
+      "body": "humanoid",
+      "look": "A soldier in bulky grey powered armour with huge rounded team-colour shoulder plates, a gold visor and a heavy rifle held across the body.",
+      "colors": [
+        "grey"
+      ],
+      "size": "medium",
+      "attack": "Fires bursts from the rifle with a yellow muzzle flash.",
+      "death": "Falls apart in a pool of blood, leaving pieces of armour.",
+      "facets": [
+        "soldier",
+        "infantry",
+        "power armour",
+        "rifle",
+        "gold visor",
+        "shoulder plates",
+        "trooper"
+      ],
+      "suits": [
+        "basic infantry",
+        "guard",
+        "patrol",
+        "garrison"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Mothership": {
+      "body": "ship",
+      "look": "An enormous golden domed vessel shaped like a crown: curved arms around a clear blue dome with crackling light inside, small discs floating at its rim and beams of light shining down.",
+      "colors": [
+        "gold",
+        "blue",
+        "white"
+      ],
+      "size": "huge",
+      "attack": "Fires thin blue beams at targets below.",
+      "death": "Shatters into golden pieces and blue energy streams.",
+      "facets": [
+        "giant ship",
+        "golden",
+        "dome",
+        "crown",
+        "light beams",
+        "energy",
+        "alien flagship",
+        "flying",
+        "ornate"
+      ],
+      "suits": [
+        "alien flagship",
+        "boss",
+        "arrival",
+        "sacred vessel"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Observer": {
+      "body": "ship",
+      "look": "A small hovering drone like a mechanical insect, with a gold and pale teal body, a round lens for an eye and several petal-shaped team-colour wings. It looks slightly see-through.",
+      "colors": [
+        "gold",
+        "teal",
+        "blue"
+      ],
+      "size": "small",
+      "death": "Flashes white, then vanishes, dropping a small golden shell.",
+      "facets": [
+        "drone",
+        "probe",
+        "spy",
+        "eye",
+        "camera",
+        "cloaked",
+        "petals",
+        "hovering",
+        "see-through",
+        "small flyer"
+      ],
+      "suits": [
+        "spy",
+        "surveillance",
+        "scout drone",
+        "security eye"
+      ],
+      "confidence": "medium",
+      "problems": [
+        "Its cloak shimmer is on in every frame, so its own colours are uncertain."
+      ]
+    },
+    "Odin": {
+      "body": "walker",
+      "look": "A gigantic two-legged war machine bristling with weapons: huge twin-barrelled cannons for arms, tall black launch tubes and an antenna on its back, and team-colour plating.",
+      "colors": [
+        "black",
+        "grey",
+        "beige"
+      ],
+      "size": "huge",
+      "attack": "Fires its arm cannons, with explosions and smoke at the target.",
+      "death": "Smoulders and bursts with small blasts, then goes up in a big explosion.",
+      "facets": [
+        "giant mech",
+        "super weapon",
+        "cannons",
+        "robot",
+        "boss",
+        "towering",
+        "heavy",
+        "walker"
+      ],
+      "suits": [
+        "boss",
+        "super weapon",
+        "final push",
+        "parade centrepiece"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Overlord": {
+      "body": "beast",
+      "look": "A bloated floating creature like a living balloon, with swollen red gas sacs between armoured brown plates, bone spikes on top and a cluster of clawed legs dangling below.",
+      "colors": [
+        "brown",
+        "red",
+        "bone"
+      ],
+      "size": "large",
+      "death": "Bursts in a red cloud and drops to the ground.",
+      "facets": [
+        "floating",
+        "balloon",
+        "gas bag",
+        "dangling legs",
+        "tentacles",
+        "bloated",
+        "flying creature",
+        "slow"
+      ],
+      "suits": [
+        "scout",
+        "looming watcher",
+        "transport",
+        "sky filled with creatures"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "PhotonCannon": {
+      "body": "building",
+      "look": "A low golden ring-shaped emplacement with pointed fins around it and a closed, ribbed team-colour cover. When it attacks, the cover opens and a round golden orb rises on blue light.",
+      "colors": [
+        "gold",
+        "blue"
+      ],
+      "size": "medium",
+      "attack": "Opens and throws glowing blue-white balls of energy from a floating orb.",
+      "death": "Explodes in a blue cloud of energy and golden shards.",
+      "facets": [
+        "turret",
+        "defence tower",
+        "golden",
+        "orb",
+        "energy ball",
+        "star shape",
+        "alien",
+        "stationary gun"
+      ],
+      "suits": [
+        "alien defence",
+        "turret",
+        "shrine guard",
+        "perimeter"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "PrimalZergling": {
+      "body": "beast",
+      "look": "A small muscular green reptile on four legs with a wide fan-shaped team-colour frill of spines over its shoulders, pale spikes and a flat finned tail.",
+      "colors": [
+        "green",
+        "bone"
+      ],
+      "size": "small",
+      "attack": "Runs in and bites and claws.",
+      "death": "Bursts into a wide red splatter.",
+      "facets": [
+        "lizard",
+        "reptile",
+        "frill",
+        "fan crest",
+        "green",
+        "dinosaur",
+        "wild",
+        "pack animal",
+        "small beast"
+      ],
+      "suits": [
+        "jungle predators",
+        "wild pack",
+        "ancient world",
+        "ambush"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Roach": {
+      "body": "insect",
+      "look": "A stocky, beetle-like creature on several clawed legs, with a dark armoured shell, short bone spines, team-colour streaks and two broad blade-shaped plates raised over its back.",
+      "colors": [
+        "dark brown",
+        "black",
+        "bone"
+      ],
+      "size": "medium",
+      "attack": "Spits a stream of bright green acid.",
+      "death": "Collapses into its shell in a burst of blood.",
+      "facets": [
+        "beetle",
+        "armoured bug",
+        "acid spit",
+        "shell",
+        "spines",
+        "clawed legs",
+        "tough"
+      ],
+      "suits": [
+        "tough swarm troops",
+        "nest guard",
+        "tunnel bugs"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Roach.RoachPrimal": {
+      "body": "insect",
+      "look": "A stocky, stone-grey clawed creature with a rough hide, pale pink-violet crystal-like spikes along its back, a gaping mouth with yellow eyes and two broad team-colour blades over its back.",
+      "colors": [
+        "grey",
+        "purple",
+        "pink",
+        "bone"
+      ],
+      "size": "medium",
+      "attack": "Spits a stream of bright green acid.",
+      "death": "Collapses into its shell in a burst of blood.",
+      "facets": [
+        "crystal spikes",
+        "stone hide",
+        "primal",
+        "wild",
+        "beast",
+        "acid spit",
+        "yellow eyes",
+        "armoured bug"
+      ],
+      "suits": [
+        "wild creatures",
+        "ancient predators",
+        "cave dwellers",
+        "jungle world"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "RoachBurrowed": {
+      "body": "insect",
+      "look": "A beetle-like creature dug into the ground, only its armoured back, bone spines, back plates and snout showing in a patch of cracked earth.",
+      "colors": [
+        "dark brown",
+        "black",
+        "bone"
+      ],
+      "size": "medium",
+      "death": "Heaves up out of the ground and dies in a burst of blood.",
+      "facets": [
+        "burrowed",
+        "buried",
+        "underground",
+        "hidden",
+        "cracked ground",
+        "ambush",
+        "bug",
+        "dug in"
+      ],
+      "suits": [
+        "ambush",
+        "trap",
+        "hidden enemy",
+        "infested ground"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SiegeTank": {
+      "body": "vehicle",
+      "look": "A heavy armoured tank on four separate track pods, with a broad low turret, twin short cannon barrels and team-colour panels over light grey plating.",
+      "colors": [
+        "grey",
+        "silver"
+      ],
+      "size": "large",
+      "attack": "Fires its cannons with a bright flash and a fiery burst at the target.",
+      "death": "Blows apart in a white flash, throwing out its tracks and turret.",
+      "facets": [
+        "tank",
+        "tracks",
+        "armoured vehicle",
+        "cannon",
+        "turret",
+        "heavy armour",
+        "military"
+      ],
+      "suits": [
+        "armoured push",
+        "base defence",
+        "convoy",
+        "checkpoint"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SiegeTank.SiegeTankCovertOps": {
+      "body": "vehicle",
+      "look": "A sleek, dark tank with angular black and gunmetal plating, a low wide turret, twin thick barrels, tube launchers on the front fenders and white cross badges on team-colour panels.",
+      "colors": [
+        "dark grey",
+        "black",
+        "yellow"
+      ],
+      "size": "large",
+      "attack": "Fires its cannons with a flash and a dark smoky burst at the target.",
+      "death": "Blows apart in a white flash, throwing black plates.",
+      "facets": [
+        "black ops",
+        "stealth",
+        "dark armour",
+        "elite",
+        "special forces",
+        "cross badge",
+        "tank",
+        "angular"
+      ],
+      "suits": [
+        "special forces",
+        "elite armour",
+        "secret operation",
+        "private army"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SiegeTank.SiegeTankJunker": {
+      "body": "vehicle",
+      "look": "A tank patched together from scrap: rusty tan plating, blades bolted beside the barrels, yellow fuel drums on the back, a pipe roll cage on top, and ragged team-colour cloth and spikes.",
+      "colors": [
+        "tan",
+        "brown",
+        "yellow"
+      ],
+      "size": "large",
+      "attack": "Fires its cannons with a bright flash and a fiery burst at the target.",
+      "death": "Blows apart into rusty scrap and yellow drums.",
+      "facets": [
+        "scrap",
+        "junk",
+        "rusty",
+        "makeshift",
+        "blades",
+        "spikes",
+        "fuel drums",
+        "wasteland",
+        "raider",
+        "tank"
+      ],
+      "suits": [
+        "raiders",
+        "scavengers",
+        "pirate gang",
+        "wasteland convoy"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SiegeTankSieged": {
+      "body": "vehicle",
+      "look": "A tank locked down as an artillery gun: its four track pods splayed out, clawed feet braced on the ground, and a long raised cannon with a green glow inside.",
+      "colors": [
+        "grey",
+        "silver",
+        "green"
+      ],
+      "size": "large",
+      "attack": "Fires a single heavy shell that lands in a fireball, a dust ring and smoking debris.",
+      "death": "Blows apart in a white flash and a column of fire.",
+      "facets": [
+        "deployed",
+        "artillery",
+        "siege mode",
+        "braced legs",
+        "long cannon",
+        "green glow",
+        "gun emplacement",
+        "tank"
+      ],
+      "suits": [
+        "artillery line",
+        "fixed defence",
+        "bombardment",
+        "gun nest"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SiegeTankSieged.SiegeTankJunker": {
+      "body": "vehicle",
+      "look": "A scrap-built artillery gun: rusty tan track pods splayed around clawed feet, yellow drums, a pipe roll cage, ragged team-colour cloth, and a long raised cannon with a blade bolted beneath it.",
+      "colors": [
+        "tan",
+        "brown",
+        "yellow",
+        "green"
+      ],
+      "size": "large",
+      "attack": "Fires a single heavy shell that lands in a fireball, a dust ring and smoking debris.",
+      "death": "Blows apart into rusty scrap in a white flash and a column of fire.",
+      "facets": [
+        "scrap",
+        "junk",
+        "rusty",
+        "makeshift",
+        "deployed",
+        "artillery",
+        "blade",
+        "fuel drums",
+        "wasteland",
+        "siege mode"
+      ],
+      "suits": [
+        "raider gun nest",
+        "scavenger fortress",
+        "makeshift defence",
+        "wasteland"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SpineCrawler": {
+      "body": "building",
+      "look": "A tall, bending purple stalk tipped with a sharp bone spike, like a huge stinger, rooted in a ring of short thorns and cracked ground.",
+      "colors": [
+        "purple",
+        "tan",
+        "bone"
+      ],
+      "size": "large",
+      "attack": "Bends over and stabs its long spike down at the target.",
+      "death": "Bursts into bloody shreds, leaving a torn stump.",
+      "facets": [
+        "tentacle",
+        "stinger",
+        "spike",
+        "stalk",
+        "living turret",
+        "rooted",
+        "whip",
+        "organic defence",
+        "tall"
+      ],
+      "suits": [
+        "living defence",
+        "tentacle trap",
+        "nest guard",
+        "infested perimeter"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Stalker": {
+      "body": "walker",
+      "look": "A tall machine on slender blade-like legs, with a hunched, pointed body of smooth silver plates and team-colour panels set with round gems.",
+      "colors": [
+        "silver",
+        "lavender",
+        "grey"
+      ],
+      "size": "large",
+      "attack": "Shoots a blue bolt of energy from its front.",
+      "death": "Breaks into plates and drifting blue sparks.",
+      "facets": [
+        "four legs",
+        "robot spider",
+        "silver armour",
+        "pointed hull",
+        "gems",
+        "energy bolt",
+        "alien machine"
+      ],
+      "suits": [
+        "ranged escort",
+        "patrol",
+        "alien guard",
+        "hunter"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Stalker.StalkerTaldarim": {
+      "body": "walker",
+      "look": "A tall machine on blade-like legs in dark, tarnished metal, its hunched body bristling with long curved horns and spikes, with team-colour panels, diamond insets and gems.",
+      "colors": [
+        "dark grey",
+        "silver",
+        "black"
+      ],
+      "size": "large",
+      "attack": "Shoots a blue-violet bolt of energy from its front.",
+      "death": "Collapses into dark plates and glowing red fluid.",
+      "facets": [
+        "dark metal",
+        "horns",
+        "spikes",
+        "sinister",
+        "robot spider",
+        "four legs",
+        "evil alien machine",
+        "cult"
+      ],
+      "suits": [
+        "villain's guard",
+        "dark alien faction",
+        "elite patrol",
+        "menacing escort"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SupplyDepot": {
+      "body": "building",
+      "look": "A compact storage building on a grey platform with orange hazard stripes, an open lit bay with orange handles, a white rounded shell, a team-colour roof panel and round vents.",
+      "colors": [
+        "white",
+        "grey",
+        "orange"
+      ],
+      "size": "medium",
+      "death": "Bursts into a fireball and leaves a scorched, smoking pad.",
+      "facets": [
+        "storage",
+        "supply",
+        "container",
+        "hazard stripes",
+        "vents",
+        "wall",
+        "small building",
+        "bunker"
+      ],
+      "suits": [
+        "supply dump",
+        "wall",
+        "storage yard",
+        "objective"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SupplyDepotLowered": {
+      "body": "building",
+      "look": "A flat square hatch flush with a grey platform, crossed by an orange and black hazard-striped band, with white and team-colour panels and small lights at its corners.",
+      "colors": [
+        "grey",
+        "white",
+        "orange",
+        "black"
+      ],
+      "size": "medium",
+      "death": "Buckles and burns, leaving a scorched, smoking pad.",
+      "facets": [
+        "hatch",
+        "floor panel",
+        "hazard stripes",
+        "flat",
+        "lowered",
+        "trapdoor",
+        "landing pad",
+        "platform"
+      ],
+      "suits": [
+        "gate that lowers",
+        "floor hatch",
+        "landing pad",
+        "walkway"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Ultralisk": {
+      "body": "beast",
+      "look": "A hulking, elephant-sized beast plated in brown bone armour and spikes, with thick legs and two pairs of huge curved tusk-like blades sweeping out in front.",
+      "colors": [
+        "brown",
+        "tan",
+        "bone"
+      ],
+      "size": "huge",
+      "attack": "Swings its giant blades in wide sweeps.",
+      "death": "Rears and collapses in a large gush of blood.",
+      "facets": [
+        "giant beast",
+        "tusks",
+        "blades",
+        "armoured",
+        "elephant",
+        "heavy",
+        "spikes",
+        "monster"
+      ],
+      "suits": [
+        "boss monster",
+        "siege beast",
+        "wall breaker",
+        "final wave"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "UrsadakMale": {
+      "body": "beast",
+      "look": "A huge shaggy brown animal like a mammoth, with a pale armoured head, massive jagged tusks curving forward from its jaw, bony plates over its back and thick legs.",
+      "colors": [
+        "brown",
+        "beige",
+        "bone"
+      ],
+      "size": "large",
+      "death": "Collapses into a heap of flesh and bare ribs.",
+      "facets": [
+        "mammoth",
+        "elephant",
+        "tusks",
+        "shaggy",
+        "wildlife",
+        "herd",
+        "snow beast",
+        "animal",
+        "critter"
+      ],
+      "suits": [
+        "wildlife",
+        "herd",
+        "cold world",
+        "mount"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "VikingAssault": {
+      "body": "walker",
+      "look": "A squat two-legged war machine with a cockpit between its shoulders, a rotary cannon on each arm, folded wings on its back and team-colour shield plates.",
+      "colors": [
+        "grey",
+        "silver"
+      ],
+      "size": "medium",
+      "attack": "Fires both rotary cannons with bright muzzle flashes.",
+      "death": "Topples over in flames and breaks into smoking parts.",
+      "facets": [
+        "mech",
+        "walker",
+        "gatling guns",
+        "two legs",
+        "transformer",
+        "folded wings",
+        "robot",
+        "cockpit"
+      ],
+      "suits": [
+        "mech patrol",
+        "landing force",
+        "heavy support",
+        "hangar guard"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "VikingFighter": {
+      "body": "ship",
+      "look": "A chunky grey jet fighter with short stubby wings, a glass cockpit, round rocket pods on its shoulders, team-colour edges and glowing orange engines.",
+      "colors": [
+        "grey",
+        "silver",
+        "orange"
+      ],
+      "size": "medium",
+      "attack": "Fires pairs of missiles at flying targets.",
+      "death": "Breaks up in a fireball with burning trails and falls as wreckage.",
+      "facets": [
+        "fighter jet",
+        "aircraft",
+        "plane",
+        "missiles",
+        "cockpit",
+        "engines",
+        "flying",
+        "air to air"
+      ],
+      "suits": [
+        "air patrol",
+        "dogfight",
+        "escort",
+        "interceptors"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Zergling": {
+      "body": "beast",
+      "look": "A small, low, fast creature on four legs, with a team-colour hide, tan spines and claws, a thin tail, and two scythe-like limbs raised over its back.",
+      "colors": [
+        "tan",
+        "brown"
+      ],
+      "size": "small",
+      "attack": "Runs in and slashes with its claws.",
+      "death": "Bursts into a small red splatter.",
+      "facets": [
+        "small creature",
+        "claws",
+        "scythe limbs",
+        "fast",
+        "swarm",
+        "pack animal",
+        "tail"
+      ],
+      "suits": [
+        "swarm",
+        "ambush",
+        "vermin",
+        "pack of attackers"
+      ],
+      "confidence": "high",
+      "problems": []
+    }
+  }
+}
