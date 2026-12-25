@@ -40,6 +40,15 @@ describe("a unit's facts", () => {
     expect(factsOf("TankSieged.TankJunker")).toMatchObject({ unit: "Tank", skinName: "Scrappers" });
   });
 
+  it("tell a Form by its id or our list, and a version of a unit isn't one", () => {
+    const more: UnitPackage[] = [{ name: "mods/liberty.sc2mod", unitData: ["Tosh", "Spectre", "Gateway", "WarpGate", "Lurker", "ImpalerBurrowed", "Orphan"].map((id) => unit(id, { Tosh: `<LeaderAlias value="Spectre"/>`, ImpalerBurrowed: `<LeaderAlias value="Lurker"/>` }[id] ?? `<Race value="Terr"/>`)).join("") + unit("AloneBurrowed", `<Race value="Zerg"/>`) }];
+    const unitOf = (id: string) => extractUnitFacts(more, [id]).get(id)?.unit;
+    expect(unitOf("Tosh")).toBe("Tosh");
+    expect(unitOf("WarpGate")).toBe("Gateway");
+    expect(unitOf("ImpalerBurrowed")).toBe("Lurker");
+    expect(unitOf("AloneBurrowed")).toBe("AloneBurrowed");
+  });
+
   it("follow a later melee package that takes a weapon away", () => {
     expect(factsOf("Brute")).toMatchObject({ attacks: ["ground"], reach: "melee" });
   });

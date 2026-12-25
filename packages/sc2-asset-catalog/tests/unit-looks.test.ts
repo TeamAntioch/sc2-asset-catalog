@@ -5,21 +5,24 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { UNIT_LOOKS_PATH } from "../src/catalog/catalog-dirs.js";
-import { parseUnitLooks, readUnitLooks, UNIT_LOOK_FIELDS, unitLookKey, unitOfLookKey } from "../src/catalog/unit-looks.js";
+import { parseUnitLooks, readSameUnitLooks, readUnitLooks, UNIT_LOOK_FIELDS, unitLookKey, unitOfLookKey } from "../src/catalog/unit-looks.js";
 
 const text = readFileSync(UNIT_LOOKS_PATH, "utf8");
-const raw = JSON.parse(text) as { about: string; units: Record<string, Record<string, unknown>> };
+const raw = JSON.parse(text) as { about: string; units: Record<string, Record<string, unknown>>; same?: Record<string, string> };
+const same = raw.same ?? {};
 
 describe("the shipped unit looks", () => {
   it("are a valid looks file, by key in order", () => {
     expect(() => parseUnitLooks(text, "unit-looks.json")).not.toThrow();
     const keys = Object.keys(raw.units);
     expect(keys).toEqual([...keys].sort());
-    expect(readUnitLooks().size).toBe(keys.length);
+    expect(Object.keys(same)).toEqual(Object.keys(same).sort());
+    expect(readUnitLooks().size).toBe(keys.length + Object.keys(same).length);
   });
 
   it("have a unit's default look wherever they have one of its Skins", () => {
-    for (const key of Object.keys(raw.units)) expect(raw.units, key).toHaveProperty([unitOfLookKey(key).unit]);
+    const looks = readUnitLooks();
+    expect([...looks.keys()].filter((key) => !looks.has(unitOfLookKey(key).unit))).toEqual([]);
   });
 
   it("hold only our fields, in the file's order", () => {
@@ -60,7 +63,20 @@ describe("parsing a looks file", () => {
   const file = (units: Record<string, unknown>) => JSON.stringify({ about: "x", units });
 
   it("takes a look with no attack", () => {
-    expect(parseUnitLooks(file({ Zergling: look }), "ok.json")).toHaveProperty("Zergling.body", "beast");
+    expect(parseUnitLooks(file({ Zergling: look }), "ok.json")).toHaveProperty("units.Zergling.body", "beast");
+  });
+
+  it("gives a look that is the same as another's its words, and says whose pictures it shares", () => {
+    const text = readFileSync(UNIT_LOOKS_PATH, "utf8");
+    expect(parseUnitLooks(text, "unit-looks.json").same).toEqual(same);
+    const looks = readUnitLooks();
+    for (const [key, other] of readSameUnitLooks()) expect(looks.get(key), key).toEqual(raw.units[other]);
+  });
+
+  it("refuses a look said to be the same as one there isn't, or that has its own", () => {
+    const bad = (same: Record<string, string>) => () => parseUnitLooks(JSON.stringify({ about: "x", units: { Zergling: look, Roach: look }, same }), "bad.json");
+    expect(bad({ Swarmling: "Nobody" })).toThrow(/Swarmling as Nobody/);
+    expect(bad({ Roach: "Zergling" })).toThrow(/Roach as Zergling/);
   });
 
   it("refuses a field that isn't ours, naming the unit", () => {

@@ -63,7 +63,10 @@ export const UNIT_LOOK_FIELDS = ["body", "look", "colors", "size", "attack", "de
 /** A unit's id, and a Skin's after a dot: `Stalker`, `Stalker.StalkerTaldarim`. */
 const UnitLookKey = z.string().regex(/^\w+(\.\w+)?$/);
 
-const UnitLooksFileSchema = z.object({ about: Text, units: z.record(UnitLookKey, UnitLookSchema) }).strict();
+const UnitLooksFileSchema = z.object({ about: Text, units: z.record(UnitLookKey, UnitLookSchema), same: z.record(UnitLookKey, UnitLookKey).optional() }).strict();
+
+/** A looks file: each look by key, and the looks that are drawn just as another is, by the key of that one. */
+export type UnitLooksFile = { readonly units: Readonly<Record<string, UnitLook>>; readonly same: Readonly<Record<string, string>> };
 
 /** The key a unit's look has in the file. */
 export const unitLookKey = (unit: string, skin?: string): string => (skin ? `${unit}.${skin}` : unit);
@@ -74,12 +77,22 @@ export function unitOfLookKey(key: string): { readonly unit: string; readonly sk
   return skin ? { unit, skin } : { unit };
 }
 
-/** The looks file's units by key, refused naming `shown` and each issue's unit and field when it isn't valid. */
-export function parseUnitLooks(text: string, shown: string): Record<string, UnitLook> {
-  return parseJsonFile(text, shown, UnitLooksFileSchema, "a valid unit looks file").units as Record<string, UnitLook>;
+/** A looks file, refused naming `shown` and each issue's unit and field when it isn't valid, or a `same` that names no look or one that has its own. */
+export function parseUnitLooks(text: string, shown: string): UnitLooksFile {
+  const { units, same = {} } = parseJsonFile(text, shown, UnitLooksFileSchema, "a valid unit looks file");
+  const wrong = Object.entries(same).filter(([key, other]) => key in units || !(other in units));
+  if (wrong.length) throw new Error(`${shown} isn't a valid unit looks file: same: ${wrong.map(([key, other]) => `${key} as ${other}`).join(", ")}: the first must have no look of its own, and the second one`);
+  return { units: units as Record<string, UnitLook>, same };
 }
 
-/** The shipped looks by key (or those of `file`). */
+const readFile = (file: string): UnitLooksFile => parseUnitLooks(readFileSync(file, "utf8"), path.basename(file));
+
+/** The shipped looks by key (or those of `file`), in order: a look that is the same as another's is in it under its own key too. */
 export function readUnitLooks(file: string = UNIT_LOOKS_PATH): Map<string, UnitLook> {
-  return new Map(Object.entries(parseUnitLooks(readFileSync(file, "utf8"), path.basename(file))));
+  const { units, same } = readFile(file);
+  const all = [...Object.entries(units), ...Object.entries(same).map(([key, other]): [string, UnitLook] => [key, units[other]!])];
+  return new Map(all.sort(([a], [b]) => (a < b ? -1 : 1)));
 }
+
+/** The key of the look whose pictures each look without its own shares, by its key. */
+export const readSameUnitLooks = (file: string = UNIT_LOOKS_PATH): Map<string, string> => new Map(Object.entries(readFile(file).same));

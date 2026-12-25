@@ -111,6 +111,43 @@ const resolved = (layers: readonly Map<string, Definition>[], id: string): Resol
 
 const RACES: Readonly<Record<string, UnitRace>> = { Terr: "terran", Prot: "protoss", Zerg: "zerg", InfT: "zerg", PZrg: "zerg" };
 
+/** What a Form's id adds to its Unit's. */
+const FORM_SUFFIX = /(Burrowed|Flying|Sieged|SiegeMode|Uprooted|Lowered|Rooted|AG|AP|Phasing|Phased|Dormant|Deactivated)(?=$|_)/;
+/** The Forms whose ids don't say whose they are. The data's LeaderAlias can't be used for it: it also names the unit another is a version of, as Tosh is of the Spectre. */
+const FORM_OF: Readonly<Record<string, string>> = {
+  ArchAngelCoopFighter: "ArchAngelCoopAssault",
+  ArchAngelPnPFighter: "ArchAngelPnPAssault",
+  ChangelingMarine: "Changeling",
+  ChangelingMarineShield: "Changeling",
+  ChangelingZealot: "Changeling",
+  ChangelingZergling: "Changeling",
+  ChangelingZerglingWings: "Changeling",
+  HHHellionTank: "HHHellion",
+  HHVikingAssault: "HHVikingFighter",
+  HellbatBlackOps: "HellionBlackOps",
+  HellionTank: "Hellion",
+  HelsAngelAssault: "HelsAngelFighter",
+  HoverHellbat: "HoverHellion",
+  LocustMPFlying: "LocustMP",
+  MengskVikingAssault: "MengskVikingFighter",
+  TrooperMengskAA: "TrooperMengsk",
+  TrooperMengskFlamethrower: "TrooperMengsk",
+  TrooperMengskImproved: "TrooperMengsk",
+  VikingAssault: "VikingFighter",
+  VikingMengskAssault: "VikingMengskFighter",
+  VoidThrasherWalker: "VoidThrasher",
+  WarpGate: "Gateway",
+  WarpPrismPhasingTaldarim: "WarpPrismTaldarim",
+  ZaGaraBurrowed: "ZaGara",
+};
+
+/** The Unit an id is a Form of, or itself: by its id, or for a burrowed Form named otherwise, by its leader. */
+function unitOfForm(id: string, leader: string | undefined, defined: (id: string) => boolean): string {
+  const base = FORM_OF[id] ?? id.replace(FORM_SUFFIX, "");
+  if (base !== id && defined(base)) return base;
+  return id.includes("Burrow") && leader !== undefined && defined(leader) ? leader : id;
+}
+
 /** Abilities nearly every unit has, or that are the game's own bookkeeping: they tell units apart in nothing. */
 const COMMON_ABILITIES = /^(stop\w*|move|attack\w*|que\d+\w*|burrowedStop|HoldFire\w*|BuildInProgress\w*|Warpable|ProgressRally|Rally\w*|\w*Harvest\w*|\w*(Train|Research|AddOns|Build)\d*)$/i;
 /** Commands that only undo or stop another. */
@@ -146,7 +183,7 @@ export function extractUnitFacts(packages: readonly UnitPackage[], keys: Iterabl
     const name = strings.get(values.get("Name") ?? `Unit/Name/${id}`) || strings.get(`Unit/Name/${id}`) || id;
     const skinName = skin ? strings.get(`Skin/Name/${skin}`) : undefined;
     facts.set(unitLookKey(id, skin), {
-      unit: leader && leader !== id && unitLayers.some((layer) => layer.has(leader)) ? leader : id,
+      unit: unitOfForm(id, leader, (each) => read.some(({ units }) => units.has(each))),
       name,
       ...(skinName ? { skinName } : {}),
       kind: category.includes("ObjectType:Structure") ? "structure" : category.includes("ObjectType:Hero") || flags.get("FlagArray.Hero") ? "hero" : "army",
