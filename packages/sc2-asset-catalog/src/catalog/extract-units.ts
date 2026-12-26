@@ -186,6 +186,8 @@ const UNDOING_COMMANDS = /^(Cancel\w*|Halt|Off)$/;
 const COMMON_NAMES = /^((Cancel|Research)\b.*|Attack|Move|Stop)$/;
 
 const PLANES = ["ground", "air"] as const;
+/** Weapons no package has, by the one that stands in for it: Nova's guns come from her behaviors, the canister rifle first. */
+const STANDS_FOR: Readonly<Record<string, string>> = { NovaHero: "NovaWeaponCanisterRifle" };
 
 /** Whether a weapon's target filters take a plane: those before the ";" are needed (either plane will do when both or neither are), those after it refused. */
 function hitsPlane(filters: string, plane: (typeof PLANES)[number]): boolean {
@@ -218,7 +220,8 @@ export function extractUnitFacts(packages: readonly UnitPackage[], keys: Iterabl
     // A weapon neither its home nor melee has comes from the package that does: a campaign's units use an earlier one's.
     // `##id##` stands for the unit's own id. One that no package has is a leftover, passed over.
     const weapons = list("WeaponArray").flatMap((link) => {
-      const weapon = link.replaceAll("##id##", id);
+      const named = link.replaceAll("##id##", id);
+      const weapon = STANDS_FOR[named] ?? named;
       const own = layers.some((layer) => layer.weapons.has(weapon)) ? layers : read.filter((layer) => layer.weapons.has(weapon)).slice(0, 1);
       const found = resolved(own.map((layer) => layer.weapons), weapon);
       // One both off and hidden is another part's working, not the unit's own attack (a Medivac's sieged passenger).

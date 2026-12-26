@@ -74,6 +74,11 @@ describe("a unit's facts", () => {
     expect(only(packages, "Healer")).toMatchObject({ attacks: [] });
   });
 
+  it("arm Nova with the rifle her behaviors give her", () => {
+    const packages = [inPackage("campaigns/void.sc2campaign", unit("NovaHero", `<WeaponArray Link="NovaHero"/>`), { weaponData: weapon("NovaWeaponCanisterRifle", "Visible;Missile") })];
+    expect(only(packages, "NovaHero")).toMatchObject({ attacks: ["ground", "air"], reach: "ranged" });
+  });
+
   it("leave out a plane a weapon refuses, and a weapon both off and hidden", () => {
     const packages = [
       inPackage("mods/liberty.sc2mod", unit("Digger", `<WeaponArray Link="Low"/>\n<WeaponArray Link="Passenger"/>`) + unit("Bomb", `<WeaponArray Link="Fuse"/>`), {
