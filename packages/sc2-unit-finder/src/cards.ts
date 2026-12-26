@@ -18,9 +18,9 @@ export type UnitCard = FinderCard & {
   readonly facts: UnitFacts;
 };
 
-/** What its weapons do, in a sentence. */
-function fights({ attacks, reach }: UnitFacts): string {
-  if (attacks.length === 0) return "Has no weapon.";
+/** What its weapons do, in a sentence; none for a unit filmed attacking without one, as through an ability. */
+function fights({ attack }: UnitLook, { attacks, reach }: UnitFacts): string {
+  if (attacks.length === 0) return attack ? "" : "Has no weapon.";
   const targets = attacks.length === 2 ? "ground and air units" : `${attacks[0]} units only`;
   return `Attacks ${targets}${reach ? `, ${reach}` : ""}.`;
 }
@@ -35,7 +35,7 @@ export function cardTexts(look: UnitLook, facts: UnitFacts): { readonly text: st
     `Suits: ${look.suits.join("; ")}`,
     `Size: ${look.size} next to a Marine`,
     ...(look.attack ? [`Attack: ${look.attack}`] : []),
-    [facts.moves === "air" ? "Flies." : facts.kind === "structure" ? "" : facts.immobile ? "Can't move." : "Moves on the ground.", fights(facts), ...(facts.traits.length ? [`Traits: ${facts.traits.join(", ")}.`] : [])].filter(Boolean).join(" "),
+    [facts.moves === "air" ? "Flies." : facts.kind === "structure" ? "" : facts.immobile ? "Can't move." : "Moves on the ground.", fights(look, facts), ...(facts.traits.length ? [`Traits: ${facts.traits.join(", ")}.`] : [])].filter(Boolean).join(" "),
   ];
   const named = `${facts.name}${facts.skinName ? `, ${facts.skinName} Skin` : ""} (${what}, ${look.body})`;
   return {

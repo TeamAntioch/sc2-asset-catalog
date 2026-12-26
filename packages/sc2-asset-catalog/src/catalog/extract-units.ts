@@ -4,7 +4,8 @@
 //
 // A unit is read from the melee packages and the one that first defines it, its home, and no other.
 // The campaigns and co-op change melee units for their own missions (co-op's Observer has an attack),
-// and a mapper who places an Observer gets the melee one.
+// and a mapper who places an Observer gets the melee one. The multiplayer balance mods (libertymulti,
+// swarmmulti, voidmulti) aren't read either: a campaign map doesn't load them, so a High Templar has no weapon here.
 
 import { stripXmlComments, SC2_GAME_DATA_URL } from "./extract-doodads.js";
 import { unitLookKey, unitOfLookKey } from "./unit-looks.js";
@@ -62,9 +63,26 @@ export type UnitPackage = { readonly name: string; readonly unitData?: string; r
 type Attributes = Readonly<Record<string, string>>;
 /** A command card button: its text's id, and the ability and command it gives. */
 type Button = { readonly face: string; readonly ability: string; readonly command: string };
-type Definition = { readonly parent?: string; readonly buttons: readonly Button[]; readonly fields: readonly { readonly name: string; readonly attributes: Attributes }[] };
+/** One line of a command card: the button it puts in place `card`.`index` (the next free one without an index), or takes away; a part it leaves out stays as it was. */
+type ButtonChange = Partial<Button> & { readonly card?: number; readonly index?: number; readonly removed: boolean };
+type Definition = { readonly parent?: string; readonly buttons: readonly ButtonChange[]; readonly fields: readonly { readonly name: string; readonly attributes: Attributes }[] };
 
 const attributesOf = (text: string): Attributes => Object.fromEntries([...text.matchAll(/(\w+)="([^"]*)"/g)].map(([, name = "", value = ""]) => [name, value]));
+
+/** The changes an entry makes to its unit's command cards. A button's parts are attributes, or elements inside it. */
+function readButtons(body: string): ButtonChange[] {
+  let last = -1;
+  return [...body.matchAll(/<CardLayouts\b([^>]*?)(?:\/>|>([\s\S]*?)<\/CardLayouts>)/g)].flatMap(([, head = "", inside = ""]) => {
+    const { index: at } = attributesOf(head);
+    const card = at === undefined ? ++last : (last = Number(at));
+    return [...inside.matchAll(/<LayoutButtons\b([^>]*?)(?:\/>|>([\s\S]*?)<\/LayoutButtons>)/g)].map(([, attributes = "", parts = ""]): ButtonChange => {
+      const nested = Object.fromEntries([...parts.matchAll(/<(\w+) value="([^"]*)"/g)].map(([, name = "", value = ""]) => [name, value]));
+      const { index, removed, Face: face, AbilCmd: order } = { ...nested, ...attributesOf(attributes) };
+      const [ability = "", command = ""] = (order ?? "").split(",");
+      return { card, ...(index !== undefined ? { index: Number(index) } : {}), removed: removed === "1", ...(face !== undefined ? { face } : {}), ...(order !== undefined ? { ability, command } : {}) };
+    });
+  });
+}
 
 /** Every entry whose tag matches, by id, with its own top-level fields (8-space indent in these files) in order. */
 function readDefinitions(xml: string | undefined, tag: string): Map<string, Definition> {
@@ -73,25 +91,33 @@ function readDefinitions(xml: string | undefined, tag: string): Map<string, Defi
     const { id, parent } = attributesOf(head);
     if (id === undefined) continue;
     const fields = [...body.matchAll(/^ {8}<(\w+)\b([^>]*?)\/?>/gm)].map(([, name = "", attributes = ""]) => ({ name, attributes: attributesOf(attributes) }));
-    const buttons = [...body.matchAll(/<LayoutButtons\b([^>]*?)\/?>/g)].flatMap(([, attributes = ""]): Button[] => {
-      const { Face: face, AbilCmd: order } = attributesOf(attributes);
-      const [ability = "", command = ""] = (order ?? "").split(",");
-      return face && ability ? [{ face, ability, command }] : [];
-    });
-    found.set(id, { buttons, ...(parent !== undefined ? { parent } : {}), fields });
+    found.set(id, { buttons: readButtons(body), ...(parent !== undefined ? { parent } : {}), fields });
   }
   return found;
 }
 
 /** An entry as `layers` leave it: its values, its flags and its lists of links. */
-type Resolved = { readonly values: Map<string, string>; readonly flags: Map<string, boolean>; readonly links: Map<string, (string | undefined)[]>; readonly buttons: Button[] };
+type Resolved = { readonly values: Map<string, string>; readonly flags: Map<string, boolean>; readonly links: Map<string, (string | undefined)[]>; readonly cards: (Button | undefined)[][] };
+
+const parentOf = (layers: readonly Map<string, Definition>[], id: string): string | undefined => layers.map((layer) => layer.get(id)?.parent).findLast((each) => each !== undefined);
+
+/** An entry's parents, nearest first. */
+function parentsOf(layers: readonly Map<string, Definition>[], id: string): string[] {
+  const found: string[] = [];
+  for (let parent = parentOf(layers, id); parent && parent !== id && !found.includes(parent); parent = parentOf(layers, parent)) found.push(parent);
+  return found;
+}
 
 /** Adds an entry's parents, then each layer's definition of it, to `into`. */
 function resolveInto(into: Resolved, layers: readonly Map<string, Definition>[], id: string, seen: ReadonlySet<string> = new Set()): Resolved {
   if (seen.has(id)) return into;
-  const parent = layers.map((layer) => layer.get(id)?.parent).findLast((each) => each !== undefined);
+  const parent = parentOf(layers, id);
   if (parent) resolveInto(into, layers, parent, new Set([...seen, id]));
-  into.buttons.push(...layers.flatMap((layer) => layer.get(id)?.buttons ?? []));
+  for (const { card = 0, index, removed, ...parts } of layers.flatMap((layer) => layer.get(id)?.buttons ?? [])) {
+    const buttons = (into.cards[card] ??= []);
+    const at = index ?? buttons.length;
+    buttons[at] = removed ? undefined : { ...(buttons[at] ?? { face: "", ability: "", command: "" }), ...parts };
+  }
   for (const { name, attributes } of layers.flatMap((layer) => layer.get(id)?.fields ?? [])) {
     const { index, Link: link, value, removed } = attributes;
     if (index !== undefined && !/^\d+$/.test(index)) {
@@ -107,7 +133,7 @@ function resolveInto(into: Resolved, layers: readonly Map<string, Definition>[],
   }
   return into;
 }
-const resolved = (layers: readonly Map<string, Definition>[], id: string): Resolved => resolveInto({ values: new Map(), flags: new Map(), links: new Map(), buttons: [] }, layers, id);
+const resolved = (layers: readonly Map<string, Definition>[], id: string): Resolved => resolveInto({ values: new Map(), flags: new Map(), links: new Map(), cards: [] }, layers, id);
 
 const RACES: Readonly<Record<string, UnitRace>> = { Terr: "terran", Prot: "protoss", Zerg: "zerg", InfT: "zerg", PZrg: "zerg" };
 
@@ -148,10 +174,24 @@ function unitOfForm(id: string, leader: string | undefined, defined: (id: string
   return id.includes("Burrow") && leader !== undefined && defined(leader) ? leader : id;
 }
 
+/** The behaviors that always detect, and always cloak: others with such names wait for an upgrade, or only show it. */
+const DETECTORS = /^(Detector[\d.]*|MutatorSilentDetector11|ZeratulObserver(Sieged)?Detection)$/;
+const CLOAKS = /^(PermanentlyCloaked|OracleStasisTrapCloak|VoidHighTemplarCloak)$/;
+
 /** Abilities nearly every unit has, or that are the game's own bookkeeping: they tell units apart in nothing. */
 const COMMON_ABILITIES = /^(stop\w*|move|attack\w*|que\d+\w*|burrowedStop|HoldFire\w*|BuildInProgress\w*|Warpable|ProgressRally|Rally\w*|\w*Harvest\w*|\w*(Train|Research|AddOns|Build)\d*)$/i;
 /** Commands that only undo or stop another. */
 const UNDOING_COMMANDS = /^(Cancel\w*|Halt|Off)$/;
+/** Buttons that do so by their names, start a research or give a common order, whatever their ability is called. */
+const COMMON_NAMES = /^((Cancel|Research)\b.*|Attack|Move|Stop)$/;
+
+const PLANES = ["ground", "air"] as const;
+
+/** Whether a weapon's target filters take a plane: those before the ";" are needed (either plane will do when both or neither are), those after it refused. */
+function hitsPlane(filters: string, plane: (typeof PLANES)[number]): boolean {
+  const [needed = [], refused = []] = filters.split(";").map((part) => part.toLowerCase().split(","));
+  return !refused.includes(plane) && (needed.includes(plane) || !PLANES.some((each) => needed.includes(each)));
+}
 
 /** Reads the facts of each look (`keys`, a unit's id with a Skin's after a dot). Throws naming the units no package defines. */
 export function extractUnitFacts(packages: readonly UnitPackage[], keys: Iterable<string>): Map<string, UnitFacts> {
@@ -159,31 +199,39 @@ export function extractUnitFacts(packages: readonly UnitPackage[], keys: Iterabl
   const strings = new Map<string, string>();
   for (const { gameStrings = "" } of packages) for (const [, key = "", text = ""] of gameStrings.matchAll(/^([^=\r\n]+)=([^\r\n]*)/gm)) if (!strings.has(key)) strings.set(key, text.replaceAll(/<[^>]*>/g, "").trim());
 
-  const missing: string[] = [];
+  const missing = new Set<string>();
   const facts = new Map<string, UnitFacts>();
   for (const key of keys) {
     const { unit: id, skin } = unitOfLookKey(key);
     const home = read.find(({ units }) => units.has(id))?.name;
     if (home === undefined) {
-      missing.push(id);
+      missing.add(id);
       continue;
     }
     const layers = read.filter(({ name }) => name === home || (MELEE_PACKAGES as readonly string[]).includes(name));
     const unitLayers = layers.map(({ units }) => units);
-    const { values, flags, links, buttons } = resolved(unitLayers, id);
+    const { values, flags, links, cards } = resolved(unitLayers, id);
     const list = (field: string) => (links.get(field) ?? []).filter((link) => link !== undefined);
 
     const leader = values.get("LeaderAlias");
     const category = values.get("EditorCategories") ?? "";
-    const weapons = list("WeaponArray").map((weapon) => resolved(layers.map((layer) => layer.weapons), weapon));
-    // A weapon's filters name the plane it needs before the ";"; with neither named it hits both.
-    const hits = weapons.map((weapon) => (weapon.values.get("TargetFilters") ?? "").split(";")[0]!.split(","));
-    const attacks = (["ground", "air"] as const).filter((plane) => hits.some((needs) => needs.includes(plane === "ground" ? "Ground" : "Air") || (!needs.includes("Ground") && !needs.includes("Air"))));
+    // A weapon neither its home nor melee has comes from the package that does: a campaign's units use an earlier one's.
+    // `##id##` stands for the unit's own id. One that no package has is a leftover, passed over.
+    const weapons = list("WeaponArray").flatMap((link) => {
+      const weapon = link.replaceAll("##id##", id);
+      const own = layers.some((layer) => layer.weapons.has(weapon)) ? layers : read.filter((layer) => layer.weapons.has(weapon)).slice(0, 1);
+      const found = resolved(own.map((layer) => layer.weapons), weapon);
+      // One both off and hidden is another part's working, not the unit's own attack (a Medivac's sieged passenger).
+      return own.length && !(found.flags.get("Options.Disabled") && found.flags.get("Options.Hidden")) ? [found] : [];
+    });
+    const attacks = PLANES.filter((plane) => weapons.some((weapon) => hitsPlane(weapon.values.get("TargetFilters") ?? "", plane)));
     const mover = values.get("Mover");
-    const name = strings.get(values.get("Name") ?? `Unit/Name/${id}`) || strings.get(`Unit/Name/${id}`) || id;
+    // With no name of its own, it goes by its parent's (a Barracks' Tech Lab is a Tech Lab), then the one of the Unit it is a Form of.
+    const unit = unitOfForm(id, leader, (each) => read.some(({ units }) => units.has(each)));
+    const name = [values.get("Name"), ...[id, ...parentsOf(unitLayers, id), unit].map((each) => `Unit/Name/${each}`)].map((each) => each && strings.get(each)).find(Boolean) || id;
     const skinName = skin ? strings.get(`Skin/Name/${skin}`) : undefined;
     facts.set(unitLookKey(id, skin), {
-      unit: unitOfForm(id, leader, (each) => read.some(({ units }) => units.has(each))),
+      unit,
       name,
       ...(skinName ? { skinName } : {}),
       kind: category.includes("ObjectType:Structure") ? "structure" : category.includes("ObjectType:Hero") || flags.get("FlagArray.Hero") ? "hero" : "army",
@@ -193,20 +241,22 @@ export function extractUnitFacts(packages: readonly UnitPackage[], keys: Iterabl
       attacks,
       ...(attacks.length ? { reach: weapons.every((weapon) => weapon.flags.get("Options.Melee")) ? "melee" : "ranged" } : {}),
       traits: [
-        ...(list("BehaviorArray").some((behavior) => /^Detector\d*$/.test(behavior)) ? ["detector"] : []),
-        ...(mover === "Burrowed" || /Burrowed$/.test(id) ? ["burrowed"] : flags.get("FlagArray.Cloaked") ? ["cloaked"] : []),
+        ...(list("BehaviorArray").some((behavior) => DETECTORS.test(behavior)) ? ["detector"] : []),
+        ...(mover === "Burrowed" || /Burrowed$/.test(id) ? ["burrowed"] : flags.get("FlagArray.Cloaked") || list("BehaviorArray").some((behavior) => CLOAKS.test(behavior)) ? ["cloaked"] : []),
       ],
       abilities: [
         ...new Set(
-          buttons
+          cards
+            .flatMap((card) => card.filter((button) => button !== undefined))
             .filter(({ ability, command }) => !COMMON_ABILITIES.test(ability) && !UNDOING_COMMANDS.test(command) && list("AbilArray").includes(ability))
-            .flatMap(({ face }) => strings.get(`Button/Name/${face}`) || []),
+            .flatMap(({ face }) => strings.get(`Button/Name/${face}`) || [])
+            .filter((each) => !COMMON_NAMES.test(each)),
         ),
       ],
       home,
     });
   }
-  if (missing.length) throw new Error(`No package defines these units: ${missing.join(", ")}`);
+  if (missing.size) throw new Error(`No package defines these units: ${[...missing].join(", ")}`);
   return facts;
 }
 
