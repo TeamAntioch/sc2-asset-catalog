@@ -57,8 +57,10 @@ The set looks (`data/set-looks.json`, CC BY 4.0) are what we wrote and measured 
 
 The effect looks (`data/effect-looks.json`, CC BY 4.0) say what each of the game's effect models (the `.m3` files under `Assets/Effects`) looks like, written from frames of it filmed in the game on a Marine, keyed by the model's path: its kind, look, colours, size, whether it follows a moving host and lingers after it is destroyed, facets and what it suits. `readEffectLooks()` (`@team-antioch/sc2-asset-catalog/catalog/effect-looks.js`) loads them, and `effectPictureUrl()` gives the address of each effect's picture in the sc2-mapping-reference gallery (docs/adr/0007).
 
+The unit looks (`data/unit-looks.json`, CC BY 4.0) say what each of the game's units, heroes and structures looks like, in its default look and its Skins, written from frames of it filmed in the game, keyed by the unit's id with a Skin's after a dot (`SiegeTank.SiegeTankJunker`). `readUnitLooks()` (`@team-antioch/sc2-asset-catalog/catalog/unit-looks.js`) loads them, and `readSameUnitLooks()` says which share another's words and pictures. The game's own facts aren't in the package: `extractUnitFacts()` and `fetchUnitData()` (`catalog/extract-units.js`) read them from SC2GameData (docs/adr/0008).
+
 `sc2-asset-catalog setup-renderer` builds the WhiteoutFlakes model viewer, and `sc2-asset-catalog render` then renders reference sheets with it (optional; Apple silicon macOS with StarCraft II, Xcode and Homebrew). `--renderer <module>` renders with a model renderer of your own instead. The WhiteoutFlakes notice is in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 The [Doodad Finder](https://www.npmjs.com/package/@team-antioch/sc2-doodad-finder) is the page built on it. More: the [repo's README](https://github.com/TeamAntioch/sc2-asset-catalog#readme).
 
-Not affiliated with or endorsed by Blizzard Entertainment. The code is under the MIT License (LICENSE). The descriptions, Doodad Uses, decal descriptions, listening notes, set looks and effect looks in `data/` are under CC BY 4.0 (LICENSE-DATA).
+Not affiliated with or endorsed by Blizzard Entertainment. The code is under the MIT License (LICENSE). The descriptions, Doodad Uses, decal descriptions, listening notes, set looks, effect looks and unit looks in `data/` are under CC BY 4.0 (LICENSE-DATA).

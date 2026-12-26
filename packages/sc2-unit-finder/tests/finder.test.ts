@@ -9,9 +9,9 @@ import { orderByFit } from "@team-antioch/sc2-finder-kit/ranker.js";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 
 import { fakeEmbedder } from "../../sc2-finder-kit/tests/fake-embedder.ts";
-import { bestPerUnit, unitCards } from "../src/cards.ts";
+import { bestPerUnit, cardTexts, unitCards } from "../src/cards.ts";
 import { openUnitFinder, type UnitFinder, unitVectorCacheFile } from "../src/finder.ts";
-import { keywordSearch, tagMatches } from "../src/narrow.ts";
+import { askWords, keywordSearch, tagMatches } from "../src/narrow.ts";
 import { JEV_WORDING, LEVELS } from "../src/wording.ts";
 import { cardOf, CARDS, FACTS, LOOKS } from "./fixtures.ts";
 
@@ -23,6 +23,12 @@ describe("a card", () => {
     expect(cardOf("TankSieged")).toMatchObject({ unit: "Tank", form: "TankSieged" });
     expect(cardOf("Tank.TankJunker").text).toMatch(/^Siege Tank, Junker Skin \(terran unit, vehicle\)\n/);
     expect(cardOf("Ark").text).toContain("Flies. Attacks ground and air units, ranged. Traits: detector.");
+  });
+
+  it("says a unit has no weapon only when it wasn't filmed attacking", () => {
+    const unarmed = { ...cardOf("Tank").facts, attacks: [] };
+    expect(cardTexts(cardOf("Tank").look, unarmed).text).toContain("Has no weapon.");
+    expect(cardTexts({ ...cardOf("Tank").look, attack: "Fires a thin beam." }, unarmed).text).not.toContain("Has no weapon.");
   });
 
   it("is embedded without its name or abilities", () => {
@@ -41,6 +47,17 @@ describe("the keyword search", () => {
     expect(ids(keywordSearch(CARDS, "siege mode"))[0]).toBe("Tank");
     expect(ids(keywordSearch(CARDS, "a flying unit"))).toEqual(["Ark"]);
     expect(keywordSearch(CARDS, "a unit")).toEqual([]);
+  });
+});
+
+describe("an ask's words", () => {
+  it("are the same for a word and its plural", () => {
+    for (const [one, many] of [["tank", "tanks"], ["spike", "spikes"], ["vehicle", "vehicles"], ["eye", "eyes"], ["mine", "mines"], ["box", "boxes"], ["body", "bodies"], ["glass", "glasses"], ["tree", "trees"]]) expect(askWords(many!), many).toEqual(askWords(one!));
+  });
+
+  it("find a card either way", () => {
+    expect(ids(keywordSearch(CARDS, "vehicles"))).toEqual(ids(keywordSearch(CARDS, "vehicle")));
+    expect(ids(keywordSearch(CARDS, "plate"))).toEqual(["Ark"]);
   });
 });
 

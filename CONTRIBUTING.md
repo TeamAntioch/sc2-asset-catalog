@@ -151,6 +151,27 @@ Music Uses (what a track has worked as, as Doodad Uses are for doodads) aren't t
 
 Nothing read from the model goes in a look: its animations, emitters, textures and bounds are the game's. The one rule holds even though many paths name a hero: write "a violet psionic slash", never the hero's name. Keep the paths in order and the two-space indentation.
 
+## Fixing a unit look
+
+`packages/sc2-asset-catalog/data/unit-looks.json` says what each of the game's units looks like, keyed by the unit's id, with a Skin's after a dot (`"SiegeTank.SiegeTankJunker": {…}`). An agent wrote each look from frames of the unit filmed in the game, so it can be wrong. Check it against the unit in the Editor, then edit it directly and open a pull request saying what you saw.
+
+| Field | What goes in it |
+| --- | --- |
+| `body` | `humanoid`, `beast`, `insect`, `serpent`, `walker`, `vehicle`, `ship` or `building`: how it is built, to the eye. |
+| `look` | Plain sentences: its shape, materials and what stands out, with "team colour" for the parts that take the player's. |
+| `colors` | Its own main colours, lower case, leaving out the player's. |
+| `size` | `tiny`, `small`, `medium`, `large` or `huge`, next to a Marine, which is `medium`. |
+| `attack` | What its attack looks like. Left out when it showed none. |
+| `death` | What its death looks like. |
+| `facets` | Short lower-case search words, at least three. |
+| `suits` | What a mapper could use it for, in general words. |
+| `confidence` | `high`, `medium` or `low`. |
+| `problems` | What's wrong with its frames, or what they can't show, if anything. |
+
+A look drawn just as another is goes in `same` instead, with the key of that one: fixing the one fixes both. If the two turn out to differ, take it out of `same` and give it a look of its own.
+
+Nothing from the game's data goes in a look: no stats, abilities or names. The one rule holds even where an id names a hero. Keep the keys in order and the two-space indentation.
+
 ## Fixing a Heroes of the Storm effect look
 
 `packages/sc2-hots-effects/data/hots-effect-looks.json` holds looks for Heroes of the Storm's effect models (the default skins), in the same fields as the effect looks above, keyed by the model's path (`"Assets/Effects/Storm_FX_..._Base_.../....m3": {…}`). Each was written by an agent from frames of the effect loaded into StarCraft II and filmed on a Marine, so a look describes the effect as StarCraft II draws it; a few models draw wrongly there, and their `problems` say so. There are no pictures to check against: check it against the effect in the Editor, then edit it directly and open a pull request saying what you saw.

@@ -61,8 +61,61 @@ describe("a unit's facts", () => {
     expect(factsOf("Chief")).toMatchObject({ name: "Chief", kind: "hero", race: "zerg", attacks: ["ground"], reach: "melee", home: "mods/starcoop/starcoop.sc2mod" });
   });
 
-  it("are refused for units no package defines, naming them", () => {
-    expect(() => extractUnitFacts(PACKAGES, ["Tank", "Nope", "Nada.Skin"])).toThrow("No package defines these units: Nope, Nada");
+  const inPackage = (name: string, unitData: string, more: Partial<UnitPackage> = {}): UnitPackage => ({ name, unitData, ...more });
+  const only = (packages: UnitPackage[], id: string) => extractUnitFacts(packages, [id]).get(id);
+
+  it("take a weapon from the package that has it, the unit's own for ##id##, and pass over one no package has", () => {
+    const packages = [
+      inPackage("campaigns/void.sc2campaign", "", { weaponData: weapon("Scythe", "Ground,Visible;Missile", `<Options index="Melee" value="1"/>`) }),
+      inPackage("mods/starcoop/starcoop.sc2mod", unit("Borrower", `<WeaponArray Link="Scythe"/>\n<WeaponArray Link="Nowhere"/>`) + unit("Base", `<WeaponArray Link="##id##"/>`) + unit("Sniper", `<Race value="Terr"/>`, "Base") + unit("Healer", `<Race value="Terr"/>`, "Base"), { weaponData: weapon("Sniper", "Air,Visible;Missile") }),
+    ];
+    expect(only(packages, "Borrower")).toMatchObject({ attacks: ["ground"], reach: "melee" });
+    expect(only(packages, "Sniper")).toMatchObject({ attacks: ["air"], reach: "ranged" });
+    expect(only(packages, "Healer")).toMatchObject({ attacks: [] });
+  });
+
+  it("arm Nova with the rifle her behaviors give her", () => {
+    const packages = [inPackage("campaigns/void.sc2campaign", unit("NovaHero", `<WeaponArray Link="NovaHero"/>`), { weaponData: weapon("NovaWeaponCanisterRifle", "Visible;Missile") })];
+    expect(only(packages, "NovaHero")).toMatchObject({ attacks: ["ground", "air"], reach: "ranged" });
+  });
+
+  it("leave out a plane a weapon refuses, and a weapon both off and hidden", () => {
+    const packages = [
+      inPackage("mods/liberty.sc2mod", unit("Digger", `<WeaponArray Link="Low"/>\n<WeaponArray Link="Passenger"/>`) + unit("Bomb", `<WeaponArray Link="Fuse"/>`), {
+        weaponData: weapon("Low", "Visible;Air,Missile") + weapon("Passenger", "Air,Visible;Missile", `<Options index="Disabled" value="1"/>\n        <Options index="Hidden" value="1"/>`) + weapon("Fuse", "Ground,Visible;Missile", `<Options index="Disabled" value="1"/>`),
+      }),
+    ];
+    expect(only(packages, "Digger")).toMatchObject({ attacks: ["ground"] });
+    expect(only(packages, "Bomb")).toMatchObject({ attacks: ["ground"] });
+  });
+
+  it("know the behaviors that always detect or cloak, and not one that waits for an upgrade", () => {
+    const packages = [inPackage("mods/liberty.sc2mod", unit("Eye", `<BehaviorArray Link="Detector16.5"/>`) + unit("Shade", `<BehaviorArray Link="PermanentlyCloaked"/>`) + unit("Later", `<BehaviorArray Link="HHWraithPermanentCloak"/>\n<BehaviorArray Link="TychusSquadDetector"/>`))];
+    expect(only(packages, "Eye")?.traits).toEqual(["detector"]);
+    expect(only(packages, "Shade")?.traits).toEqual(["cloaked"]);
+    expect(only(packages, "Later")?.traits).toEqual([]);
+  });
+
+  it("name a unit with no name of its own by its parent, or the Unit it is a Form of", () => {
+    const packages = [inPackage("mods/liberty.sc2mod", unit("Lab", `<Race value="Terr"/>`) + unit("BarracksLab", `<Speed value="0"/>`, "Lab") + unit("Truck", `<Race value="Terr"/>`) + unit("TruckFlying", `<Race value="Terr"/>`), { gameStrings: "Unit/Name/Lab=Tech Lab\nUnit/Name/Truck=Artifact Truck" })];
+    expect(only(packages, "BarracksLab")?.name).toBe("Tech Lab");
+    expect(only(packages, "TruckFlying")?.name).toBe("Artifact Truck");
+  });
+
+  it("follow the changes to a command card: a button replaced, taken away, or written as elements", () => {
+    const button = (face: string, more = "") => `<LayoutButtons ${more}Face="${face}" Type="AbilCmd" AbilCmd="${face},Execute"/>`;
+    const abilities = ["Fly", "Dig", "Hide", "Sing"].map((id) => `<AbilArray Link="${id}"/>`).join("\n");
+    const packages = [
+      inPackage("mods/liberty.sc2mod", unit("Bird", `${abilities}\n<CardLayouts>\n${button("Fly")}\n${button("Dig")}\n</CardLayouts>`) + unit("Mole", `<CardLayouts index="0">\n<LayoutButtons index="0" removed="1"/>\n${button("Hide", 'index="1" ')}\n<LayoutButtons>\n<Face value="Sing"/>\n<Type value="AbilCmd"/>\n<AbilCmd value="Sing,Execute"/>\n</LayoutButtons>\n</CardLayouts>`, "Bird"), {
+        gameStrings: ["Fly", "Dig", "Hide", "Sing"].map((id) => `Button/Name/${id}=${id}`).join("\n"),
+      }),
+    ];
+    expect(only(packages, "Bird")?.abilities).toEqual(["Fly", "Dig"]);
+    expect(only(packages, "Mole")?.abilities).toEqual(["Hide", "Sing"]);
+  });
+
+  it("are refused for units no package defines, naming each once", () => {
+    expect(() => extractUnitFacts(PACKAGES, ["Tank", "Nope", "Nope.Skin", "Nada.Skin"])).toThrow("No package defines these units: Nope, Nada");
   });
 });
 

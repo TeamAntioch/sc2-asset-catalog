@@ -36,8 +36,15 @@ const STOP_WORDS = new Set(
   ).split(" "),
 );
 
-/** A word without its plural, so "tanks" finds "tank". */
-const stem = (word: string): string => (word.length > 3 ? word.replace(/(?:es|s)$/, "") : word);
+/**
+ * A word and its plural as one: "tanks" and "tank", "spikes" and "spike", "boxes" and "box", "bodies"
+ * and "body". The last e always goes, as a plural doesn't say whether it is the word's own.
+ */
+function stem(word: string): string {
+  if (word.length < 3) return word;
+  const singular = word.length > 3 ? word.replace(/(?<![sui])s$/, "") : word;
+  return singular.replace(/e$/, "").replace(/y$/, "i");
+}
 const tokens = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
 const words = (...texts: readonly string[]): Set<string> => new Set(texts.flatMap(tokens).map(stem));
 
