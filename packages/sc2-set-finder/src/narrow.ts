@@ -44,7 +44,7 @@ export function tagMatches(card: SetCard, tag: Tag): boolean {
 const STOP_WORDS = new Set(
   (
     "a an and any are as at be by can could for from has have he her his i if in inside into is it its like look looks me my of on onto or out over " +
-    "place set she so some somewhere something that the their them then there these they thing this to under up was we what where which with would you your"
+    "place places set she so some somewhere something that the their them then there these they thing this to under up was we what where which with would you your"
   ).split(" "),
 );
 

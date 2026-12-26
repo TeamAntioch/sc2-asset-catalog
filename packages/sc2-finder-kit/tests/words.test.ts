@@ -21,8 +21,26 @@ const PAIRS: readonly (readonly [one: string, many: string])[] = [
   ["torch", "torches"],
   ["glass", "glasses"],
   ["virus", "viruses"],
+  ["hero", "heroes"],
+  ["larva", "larvae"],
+  // Either: the word's own e after a letter that a plural adds one to.
+  ["base", "bases"],
+  ["shoe", "shoes"],
   ["body", "bodies"],
   ["ray", "rays"],
+  ["fly", "flies"],
+  ["zombie", "zombies"],
+  ["die", "dies"],
+];
+
+/** Different words that differ by a last e. */
+const APART: readonly (readonly [string, string])[] = [
+  ["run", "rune"],
+  ["spin", "spine"],
+  ["bar", "bare"],
+  ["plan", "plane"],
+  ["not", "note"],
+  ["her", "here"],
 ];
 
 describe("a word and its plural", () => {
@@ -43,6 +61,11 @@ describe("a word and its plural", () => {
     expect(stem("lg")).toBe("lg");
   });
 
+  it.each(APART)("%s and %s stay apart, in the plural too", (one, other) => {
+    expect(stem(other)).not.toBe(stem(one));
+    expect(stem(`${other}s`)).not.toBe(stem(`${one}s`));
+  });
+
   it("keeps a three-letter word's e, so \"one\" doesn't find every \"on\"", () => {
     expect(stem("one")).toBe("one");
     expect(stem("ones")).toBe("one");
@@ -57,7 +80,7 @@ describe("a text's words", () => {
   });
 
   it("are gathered from every text, as stems", () => {
-    expect(words("red spikes", "", "Spike")).toEqual(new Set(["red", "spik"]));
+    expect(words("red spikes", "", "Spike")).toEqual(new Set(["red", "spike"]));
     expect(words()).toEqual(new Set());
   });
 

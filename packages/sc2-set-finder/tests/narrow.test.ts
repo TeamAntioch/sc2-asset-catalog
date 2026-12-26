@@ -26,6 +26,7 @@ describe("keywordSearch", () => {
 
   it("leaves out the words that say nothing about a place, and gives the rest as stems", () => {
     expect(askWords("a place inside a city with some towers")).toEqual(["citi", "tower"]);
+    expect(askWords("dark places")).toEqual(["dark"]);
   });
 });
 

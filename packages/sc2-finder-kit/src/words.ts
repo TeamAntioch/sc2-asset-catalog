@@ -6,14 +6,15 @@ export const tokens = (text: string): string[] => text.toLowerCase().match(/[a-z
 
 /**
  * A word and its plural as one: "tanks" and "tank", "spikes" and "spike", "boxes" and "box", "bodies"
- * and "body". The last e goes, as a plural doesn't say whether it is the word's own, except from a
- * three-letter word: "one" would become "on" and find nearly every text. What is left is for matching
- * other stems, not for showing.
+ * and "body". A last e goes only where a plural may have added it (after s, x, z, ch, sh or o, and in
+ * "larvae"), as "boxes" and "axes" don't say which: elsewhere it is the word's own, and without it
+ * "rune" would find "runs" and "bar" would find "bare". Three-letter words keep theirs. What is left
+ * is for matching other stems, not for showing.
  */
 export function stem(word: string): string {
   if (word.length < 3) return word;
   const singular = word.length > 3 ? word.replace(/(?<![sui])s$/, "") : word;
-  return singular.replace(/(?<=...)e$/, "").replace(/y$/, "i");
+  return singular.replace(/(?<=..(?:[sxzoa]|ch|sh))e$/, "").replace(/(?:(?<=..)ie|y)$/, "i");
 }
 
 /** The stems of every word in some texts. */

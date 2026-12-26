@@ -42,7 +42,7 @@ describe("the keyword search", () => {
   });
 
   it("drops words that say nothing about an effect, and gives the rest as stems", () => {
-    expect(askWords("an effect with blue sparks")).toEqual(["blu", "spark"]);
+    expect(askWords("an effect with blue sparks")).toEqual(["blue", "spark"]);
   });
 
   it("finds a card by its name's words, facets, colours, uses and look, the card with most words first", () => {
