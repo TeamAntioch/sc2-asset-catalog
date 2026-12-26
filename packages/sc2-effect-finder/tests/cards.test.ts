@@ -41,7 +41,7 @@ describe("the keyword search", () => {
     expect(nameWords("EMPShockwave")).toEqual(["emp", "shockwave"]);
   });
 
-  it("drops words that say nothing about an effect, and plurals", () => {
+  it("drops words that say nothing about an effect, and gives the rest as stems", () => {
     expect(askWords("an effect with blue sparks")).toEqual(["blue", "spark"]);
   });
 
@@ -51,6 +51,11 @@ describe("the keyword search", () => {
     expect(keywordSearch(CARDS, "burning flames").map((card) => card.name)).toEqual(["BurningUnit_Lg"]);
     expect(keywordSearch(CARDS, "spell impact")[0]!.name).toBe("ArcWeaponImpact");
     expect(keywordSearch(CARDS, "the a of")).toEqual([]);
+  });
+
+  it("finds the same cards for a word and its plural, whichever the look has", () => {
+    for (const ask of ["flame", "flames"]) expect(keywordSearch(CARDS, ask).map((card) => card.name), ask).toEqual(["BurningUnit_Lg"]);
+    for (const ask of ["Marine", "Marines"]) expect(keywordSearch(CARDS, ask), ask).toHaveLength(3);
   });
 });
 

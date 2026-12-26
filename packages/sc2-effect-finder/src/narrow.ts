@@ -8,6 +8,7 @@
 //   facet    one of the look's facets, such as `ground ring`
 
 import type { Tag } from "@team-antioch/sc2-finder-kit/card.js";
+import { idWords, tokens, words, wordsToFind } from "@team-antioch/sc2-finder-kit/words.js";
 
 import type { EffectCard } from "./cards.ts";
 
@@ -57,16 +58,11 @@ const STOP_WORDS = new Set(
   ).split(" "),
 );
 
-/** A word without its plural, so "sparks" finds "spark". */
-const stem = (word: string): string => (word.length > 3 ? word.replace(/(?:es|s)$/, "") : word);
-const tokens = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-const words = (text: string): Set<string> => new Set(tokens(text).map(stem));
-
 /** A model name's words: `SiegeTankWeaponImpact_Lg` is siege, tank, weapon, impact, lg. */
-export const nameWords = (name: string): string[] => tokens(name.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2"));
+export const nameWords = (name: string): string[] => tokens(idWords(name));
 
-/** The keyword search's words for an ask: its words, less the ones that say nothing about an effect, plurals aside. */
-export const askWords = (ask: string): string[] => [...new Set(tokens(ask).filter((word) => !STOP_WORDS.has(word)).map(stem))];
+/** The keyword search's words for an ask: the stems of its words, less the ones that say nothing about an effect. */
+export const askWords = (ask: string): string[] => wordsToFind(ask, STOP_WORDS);
 
 /** What a word is worth by where it is found: the name, kind and facets say what the effect is, the look describes it. */
 const WEIGHTS = { name: 4, facets: 3, suits: 2, look: 1 } as const;
@@ -81,9 +77,9 @@ export function keywordSearch(cards: Iterable<EffectCard>, ask: string): EffectC
   if (wanted.length === 0) return [];
   const scored = [...cards].map((card) => {
     const fields: [keyof typeof WEIGHTS, Set<string>][] = [
-      ["name", new Set([...nameWords(card.name), card.look.kind, card.folder.toLowerCase()].map(stem))],
-      ["facets", words([...card.look.facets, ...card.look.colors].join(" "))],
-      ["suits", words(card.look.suits.join(" "))],
+      ["name", words(idWords(card.name), card.look.kind, card.folder)],
+      ["facets", words(...card.look.facets, ...card.look.colors)],
+      ["suits", words(...card.look.suits)],
       ["look", words(card.look.look)],
     ];
     let found = 0;
