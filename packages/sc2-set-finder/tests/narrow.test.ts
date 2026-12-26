@@ -20,8 +20,12 @@ describe("keywordSearch", () => {
     expect(ids(keywordSearch(CARDS, "the place"))).toEqual([]);
   });
 
-  it("leaves out the words that say nothing about a place", () => {
-    expect(askWords("a place inside a city with some towers")).toEqual(["city", "tower"]);
+  it("finds the same sets for a word and its plural, whichever the look has", () => {
+    for (const ask of ["bottle", "bottles", "scene", "scenes"]) expect(ids(keywordSearch(CARDS, ask)), ask).toEqual(["dive-bar"]);
+  });
+
+  it("leaves out the words that say nothing about a place, and gives the rest as stems", () => {
+    expect(askWords("a place inside a city with some towers")).toEqual(["citi", "tower"]);
   });
 });
 

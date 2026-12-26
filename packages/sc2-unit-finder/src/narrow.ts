@@ -8,6 +8,7 @@
 //   facet    one of the look's facets, such as `rusty`
 
 import type { Tag } from "@team-antioch/sc2-finder-kit/card.js";
+import { idWords, words, wordsToFind } from "@team-antioch/sc2-finder-kit/words.js";
 
 import type { UnitCard } from "./cards.ts";
 
@@ -36,23 +37,8 @@ const STOP_WORDS = new Set(
   ).split(" "),
 );
 
-/**
- * A word and its plural as one: "tanks" and "tank", "spikes" and "spike", "boxes" and "box", "bodies"
- * and "body". The last e always goes, as a plural doesn't say whether it is the word's own.
- */
-function stem(word: string): string {
-  if (word.length < 3) return word;
-  const singular = word.length > 3 ? word.replace(/(?<![sui])s$/, "") : word;
-  return singular.replace(/e$/, "").replace(/y$/, "i");
-}
-const tokens = (text: string): string[] => text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
-const words = (...texts: readonly string[]): Set<string> => new Set(texts.flatMap(tokens).map(stem));
-
-/** An id's words: `SiegeTankJunker` is siege, tank, junker. */
-const idWords = (id: string): string => id.replace(/([a-z0-9])([A-Z])/g, "$1 $2").replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2");
-
-/** The keyword search's words for an ask, plurals aside. */
-export const askWords = (ask: string): string[] => [...new Set(tokens(ask).filter((word) => !STOP_WORDS.has(word)).map(stem))];
+/** The keyword search's words for an ask: the stems of its words, less the ones that say nothing about a unit. */
+export const askWords = (ask: string): string[] => wordsToFind(ask, STOP_WORDS);
 
 /**
  * The cards an ask's words are found in, best first. Each word counts once, at its best place: the

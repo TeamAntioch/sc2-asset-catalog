@@ -11,6 +11,7 @@ A finder in this repo is a small local web page that answers an ask in plain wor
 | `card.js` | `FinderCard`, the least the kit asks of a card: an id, a name, the text that is embedded and ranked, and optionally the dependency it needs and whether a map provides it. Also the tag types. |
 | `finder.js` | `openFinder`: opens a finder's sources, embeds its cards (only the ones the cache hasn't seen), narrows each ask, and writes the cards again when a watched file changes. |
 | `narrow.js` | The merge of the keyword results and the nearest cards, with the tags' raise and filter. |
+| `words.js` | The words a finder's keyword search matches by: cutting a text or an id into words, a word and its plural as one, and an ask's words less the finder's stop words. |
 | `embedder.js`, `embedding-index.js` | The local embeddings model (gte-small) and the vector cache. |
 | `ranker.js`, `jev-ranker.js` | The ranker slot, the order by fit, and the Jev ranker, which takes the finder's wording. |
 | `credentials.js`, `key-file.js`, `login.js` | Jev's key from `TYPESAFE_API_KEY` or the key file, and the `login` and `logout` commands. One key serves every finder. |
