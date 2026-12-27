@@ -44,4 +44,8 @@
 
 **Set look.** Our words and measurements for a cinematic set: its kind, what the place looks like, its facets, what it could stand in for, the pictures that show it best and its size and camera count. An agent wrote the words from pictures of the set. Set looks ship in `data/set-looks.json`, under CC BY 4.0; the pictures are linked from the gallery.
 
+**Unit look.** Our words for how one unit looks, in its default look or one Skin: its body, look, colours, size, attack, death, facets and what it suits. An agent wrote them from frames of the unit filmed in the game. Unit looks ship in `data/unit-looks.json`, under CC BY 4.0, keyed by the unit's id with a Skin's after a dot. A look drawn just as another is shares its words.
+
+**Form.** A unit that the game's data gives an id of its own but that is another unit in a different state: sieged, burrowed, lifted off. The Unit Finder counts it as a look of that Unit.
+
 **Layer.** For a host such as sc2-adjutant: sets of its own, with their looks and where their pictures are, laid over the published sets in the Set Finder. A set with an id already there replaces it.

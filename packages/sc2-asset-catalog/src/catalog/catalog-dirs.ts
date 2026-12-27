@@ -34,6 +34,9 @@ export const SET_LOOKS_PATH = path.join(PACKAGE_DATA_DIR, "set-looks.json");
 /** The effect models' looks, keyed by model path (effect-looks.ts). */
 export const EFFECT_LOOKS_PATH = path.join(PACKAGE_DATA_DIR, "effect-looks.json");
 
+/** The units' looks, keyed by unit id, a Skin's after a dot (unit-looks.ts). */
+export const UNIT_LOOKS_PATH = path.join(PACKAGE_DATA_DIR, "unit-looks.json");
+
 /** The Doodad Uses, one file per doodad under doodads/. */
 export const DOODAD_USES_DIR = path.join(PACKAGE_DATA_DIR, "doodad-uses");
 

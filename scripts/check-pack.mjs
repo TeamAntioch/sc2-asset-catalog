@@ -17,7 +17,7 @@ const NOT_EXPORTED = { "sc2-doodad-finder": ["./cli/test-asks.js"], "sc2-music-f
 const list = process.argv.includes("--list");
 
 let failed = false;
-for (const folder of ["sc2-asset-catalog", "sc2-finder-kit", "sc2-doodad-finder", "sc2-music-finder", "sc2-set-finder", "sc2-effect-finder", "sc2-hots-effects", "sc2-hots-doodads"]) {
+for (const folder of ["sc2-asset-catalog", "sc2-finder-kit", "sc2-doodad-finder", "sc2-music-finder", "sc2-set-finder", "sc2-effect-finder", "sc2-unit-finder", "sc2-hots-effects", "sc2-hots-doodads"]) {
   const packed = JSON.parse(execFileSync("pnpm", ["pack", "--dry-run", "--json"], { cwd: path.join(ROOT, "packages", folder), encoding: "utf8", shell: process.platform === "win32", stdio: ["ignore", "pipe", "ignore"] }));
   const pkg = packed.name;
   const files = packed.files.map((file) => file.path);
