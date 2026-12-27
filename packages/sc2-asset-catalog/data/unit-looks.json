@@ -39849,6 +39849,39 @@
       "confidence": "high",
       "problems": []
     },
+    "StukovInfestedSiegeTank": {
+      "body": "vehicle",
+      "look": "A grey tank dug in on splayed track pods and overgrown with swollen purple-brown flesh and small tentacle legs. One huge, ringed purple tentacle rises high above it from a spiky stump and curves over to a bony, beaked tip.",
+      "colors": [
+        "grey",
+        "purple",
+        "brown",
+        "tan"
+      ],
+      "size": "large",
+      "death": "Explodes in a big fireball and red mist, leaving a smoking, bloody crater.",
+      "facets": [
+        "infested tank",
+        "giant tentacle",
+        "flesh",
+        "beaked tip",
+        "spikes",
+        "tracks",
+        "mutated machine",
+        "artillery",
+        "tall"
+      ],
+      "suits": [
+        "infested army",
+        "artillery nest",
+        "siege line",
+        "horror"
+      ],
+      "confidence": "high",
+      "problems": [
+        "No attack is shown."
+      ]
+    },
     "StukovInfestedSiegeTankUprooted": {
       "body": "vehicle",
       "look": "A wrecked grey tank with splayed tracks, swallowed by purple flesh and small claws, with one very tall ringed purple tentacle rising from its middle and ending in a bony tan beak. Small team-colour plates remain on the hull.",
