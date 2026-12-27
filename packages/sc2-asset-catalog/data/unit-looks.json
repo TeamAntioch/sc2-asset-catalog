@@ -11856,7 +11856,7 @@
       ],
       "size": "huge",
       "attack": "Launches a flock of small white drones that circle above the target.",
-      "death": "Gone in the last frames, except for a wisp of dark smoke and golden sparks.",
+      "death": "Breaks up in orange fireballs and a flash of blue, its golden ring lasting a moment longer.",
       "facets": [
         "capital ship",
         "golden ring",
@@ -11875,10 +11875,7 @@
         "robot army"
       ],
       "confidence": "high",
-      "problems": [
-        "The front still was taken while an orange grid effect was still fading off it.",
-        "Its death is hardly shown."
-      ]
+      "problems": []
     },
     "FenixClolarionInterceptor": {
       "body": "ship",
@@ -12003,9 +12000,7 @@
         "mini boss"
       ],
       "confidence": "high",
-      "problems": [
-        "The front still was taken while an orange grid effect was still fading off it."
-      ]
+      "problems": []
     },
     "FenixMojoScout": {
       "body": "ship",
@@ -12018,7 +12013,7 @@
       ],
       "size": "large",
       "attack": "Strikes a ground target with a small blue-white flash.",
-      "death": "Gone in the last frames, leaving a fading puff of dark smoke.",
+      "death": "Bursts into a ball of bright blue fire, its golden ring lasting a moment longer.",
       "facets": [
         "starfighter",
         "golden ring",
@@ -12037,10 +12032,7 @@
         "robot army"
       ],
       "confidence": "high",
-      "problems": [
-        "The front still was taken while an orange grid effect was still fading off it.",
-        "Its death is hardly shown."
-      ]
+      "problems": []
     },
     "FenixProbiusProbe.Fenix_Purifier_COOP": {
       "body": "vehicle",
@@ -12069,9 +12061,7 @@
         "escort objective"
       ],
       "confidence": "high",
-      "problems": [
-        "The front still was taken while an orange triangle grid effect was still fading off its body."
-      ]
+      "problems": []
     },
     "FenixProbiusProbe.PurifierHologram": {
       "body": "ship",
@@ -12133,9 +12123,7 @@
         "stealth faction"
       ],
       "confidence": "high",
-      "problems": [
-        "The front still has patches of orange wireframe over the model, as if it was caught while still appearing."
-      ]
+      "problems": []
     },
     "FenixTaldarinImmortal": {
       "body": "walker",
@@ -12168,7 +12156,7 @@
       ],
       "confidence": "high",
       "problems": [
-        "The front still has patches of orange wireframe over the model, as if it was caught while still appearing."
+        "Part of it is cut off at the edge of a picture."
       ]
     },
     "FenixTalisAdept": {
@@ -12202,9 +12190,7 @@
         "temple guardian"
       ],
       "confidence": "high",
-      "problems": [
-        "The front still has patches of orange wireframe over the model, as if it was caught while still appearing."
-      ]
+      "problems": []
     },
     "FenixWarbringerColossus": {
       "body": "walker",
@@ -12236,9 +12222,7 @@
         "towering threat"
       ],
       "confidence": "high",
-      "problems": [
-        "The front still was taken while an orange grid effect was still fading off it."
-      ]
+      "problems": []
     },
     "Firebat": {
       "body": "humanoid",
@@ -22323,6 +22307,36 @@
         "Its death shows only a faint puff."
       ]
     },
+    "LocustFlying": {
+      "body": "insect",
+      "look": "A small flying bug with a swollen dark red and team-colour body, tattered orange-tan wings and shell plates, and thin hooked legs hanging below.",
+      "colors": [
+        "orange",
+        "tan",
+        "dark red"
+      ],
+      "size": "small",
+      "attack": "Spits tiny green drops at the target.",
+      "death": "Bursts in a small red splash and leaves no body.",
+      "facets": [
+        "flying insect",
+        "locust",
+        "winged bug",
+        "tattered wings",
+        "claws",
+        "acid spit",
+        "pest",
+        "swarm"
+      ],
+      "suits": [
+        "bug swarm",
+        "weak flyers",
+        "alien pests",
+        "ambient wildlife"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
     "LocustMP": {
       "body": "insect",
       "look": "A small humped bug with overlapping brown shell plates and red-tinged scales over a swollen, shiny red rear. Its low toothy head sits between two big curved bone-coloured scythe claws.",
@@ -23725,6 +23739,68 @@
         "black operations",
         "elite infantry",
         "riot squad"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "Medic": {
+      "body": "humanoid",
+      "look": "An armoured field medic in a bulky white suit, sheltering behind a tall white riot shield with a big team-colour cross on it. A device with glowing green vials is on the right arm, and team-colour canisters stick up from the back.",
+      "colors": [
+        "white",
+        "grey",
+        "bright green"
+      ],
+      "size": "medium",
+      "death": "Drops in a spray of blood and lies in a heap under the shield.",
+      "facets": [
+        "medic",
+        "healer",
+        "shield",
+        "cross",
+        "white armour",
+        "green vials",
+        "soldier",
+        "first aid",
+        "power armour"
+      ],
+      "suits": [
+        "healer",
+        "field hospital",
+        "support squad",
+        "human army"
+      ],
+      "confidence": "high",
+      "problems": [
+        "No attack is shown."
+      ]
+    },
+    "Medic.PurifierHologram": {
+      "body": "humanoid",
+      "look": "A white-armoured field medic shown as a hologram with faint orange edges, behind a tall white shield with a big medical cross. A device with glowing green vials is on the right arm, and two team-colour canisters sit on the back.",
+      "colors": [
+        "white",
+        "orange",
+        "green"
+      ],
+      "size": "medium",
+      "death": "Breaks into small orange cubes that fade away.",
+      "facets": [
+        "medic",
+        "healer",
+        "white armour",
+        "shield",
+        "medical cross",
+        "green vials",
+        "hologram",
+        "orange glow",
+        "simulation"
+      ],
+      "suits": [
+        "healer",
+        "training simulation",
+        "field hospital",
+        "support squad"
       ],
       "confidence": "high",
       "problems": []
@@ -36533,6 +36609,38 @@
       "confidence": "high",
       "problems": []
     },
+    "Sentry.SentryPurifier": {
+      "body": "ship",
+      "look": "A small hovering robot whose curved white and team-colour plates cradle a blazing golden energy ball, with a single glowing orange eye at the front and pointed shards along its sides.",
+      "colors": [
+        "white",
+        "gold",
+        "orange",
+        "black"
+      ],
+      "size": "medium",
+      "attack": "Holds a crackling blue-violet energy beam on the target.",
+      "death": "Bursts in a white-orange flash and drops as a scatter of white chips, leaving a tall flame.",
+      "facets": [
+        "energy orb",
+        "hovering",
+        "golden glow",
+        "white armour",
+        "robot",
+        "single eye",
+        "beam",
+        "support unit",
+        "drone"
+      ],
+      "suits": [
+        "robot army",
+        "support unit",
+        "guardian robot",
+        "shrine keeper"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
     "Sentry.SentryTaldarim": {
       "body": "vehicle",
       "look": "A small hovering drone with heavy, blade-shaped dark grey plates and hooked horns almost closing over a glowing energy ball. The ball, eye and side fins are all in team colour.",
@@ -36804,6 +36912,39 @@
       "confidence": "high",
       "problems": []
     },
+    "ShadowBattlecruiser": {
+      "body": "ship",
+      "look": "A long, blocky grey warship with a ribbed spine, a hammer-shaped front, gun pods, team-colour side plates and orange engines. Pale searchlights shine down from its belly.",
+      "colors": [
+        "grey",
+        "dark grey",
+        "orange"
+      ],
+      "size": "huge",
+      "death": "Vanishes, leaving a small spark and its searchlight beams, which fade out.",
+      "facets": [
+        "capital ship",
+        "warship",
+        "battleship",
+        "industrial",
+        "ribbed hull",
+        "gun pods",
+        "engines",
+        "searchlights",
+        "heavy"
+      ],
+      "suits": [
+        "flagship",
+        "boss",
+        "orbital support",
+        "space fleet"
+      ],
+      "confidence": "high",
+      "problems": [
+        "No attack is shown.",
+        "Part of it is cut off at the edge of a picture."
+      ]
+    },
     "Sheep": {
       "body": "beast",
       "look": "A shaggy ram with long cream wool, short pale legs and a pair of thick ringed horns curling round the sides of its head.",
@@ -36984,6 +37125,68 @@
       ],
       "confidence": "high",
       "problems": []
+    },
+    "SiegeBreaker": {
+      "body": "vehicle",
+      "look": "A massive battle tank on four separate sets of tracks, with twin heavy barrels on a wide turret. Broad, angular team-colour armour plates cover worn grey metal with small yellow markings.",
+      "colors": [
+        "grey",
+        "silver",
+        "yellow"
+      ],
+      "size": "large",
+      "attack": "Fires both barrels in turn with a flash and a small burst of flame on the target.",
+      "death": "Explodes in white smoke and a rain of sparks, leaving a smoking, blackened heap and scattered scraps.",
+      "facets": [
+        "heavy tank",
+        "twin barrels",
+        "tracks",
+        "armour plates",
+        "battle tank",
+        "bulky",
+        "military",
+        "elite"
+      ],
+      "suits": [
+        "elite army",
+        "heavy assault",
+        "mini-boss",
+        "armoured column"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
+    "SiegeBreakerSieged": {
+      "body": "vehicle",
+      "look": "A massive tank braced for bombardment: its tracked legs are splayed wide, metal feet are planted on the ground, and long twin cannons with green-lit sights point upwards. Broad team-colour plates cover worn grey metal.",
+      "colors": [
+        "grey",
+        "silver",
+        "green"
+      ],
+      "size": "large",
+      "attack": "Fires a heavy shell that lands in a white shockwave and throws up burning fragments.",
+      "death": "Blows up in a white blast and a shower of sparks, leaving a smoking wreck in a field of small scraps.",
+      "facets": [
+        "artillery",
+        "deployed tank",
+        "stabiliser legs",
+        "twin cannons",
+        "splayed tracks",
+        "heavy armour",
+        "siege",
+        "elite"
+      ],
+      "suits": [
+        "siege line",
+        "artillery position",
+        "base defence",
+        "elite army"
+      ],
+      "confidence": "high",
+      "problems": [
+        "Part of it is cut off at the edge of a picture."
+      ]
     },
     "SiegeTank": {
       "body": "vehicle",
@@ -44736,6 +44939,37 @@
       "confidence": "high",
       "problems": []
     },
+    "VoidRay.VoidRayAiur": {
+      "body": "ship",
+      "look": "A pronged alien warship in ivory white, with curved hull arms closing around a bright blue crystal at the front, thin blade-like fins and round blue engines behind, and swirling team-colour panels.",
+      "colors": [
+        "ivory",
+        "white",
+        "blue"
+      ],
+      "size": "large",
+      "attack": "Opens its prongs and pours a continuous blue beam onto the target.",
+      "death": "Bursts into a ball of bright blue fire and is gone.",
+      "facets": [
+        "alien ship",
+        "beam weapon",
+        "crystal",
+        "prongs",
+        "ivory hull",
+        "elegant",
+        "glowing blue",
+        "fins",
+        "laser"
+      ],
+      "suits": [
+        "alien fleet",
+        "siege ship",
+        "air assault",
+        "laser ship"
+      ],
+      "confidence": "high",
+      "problems": []
+    },
     "VoidRay.VoidRayGolden": {
       "body": "ship",
       "look": "A pronged alien warship in mirror-polished silver-violet and black, with a pinkish-red crystal at the front, bright violet star-like engine lights and long curved, claw-like tail fins.",
@@ -48310,6 +48544,8 @@
     "MengskDiamondback": "Diamondback",
     "MengskFirebat": "DevilDog",
     "MengskMarauder": "HammerSecurity",
+    "MengskSiegeTank": "SiegeBreaker",
+    "MengskSiegeTankSieged": "SiegeBreakerSieged",
     "MengskVikingAssault": "HelsAngelAssault",
     "MercHellion": "MengskHellion",
     "MercMedic": "MengskMedic",
@@ -48450,6 +48686,7 @@
     "UtilityBot": "CommentatorBot1",
     "VespeneDrone": "CleaningBot",
     "Virophage": "NovaVirophage",
+    "VoidRay.VoidRayStandard": "VoidRay.VoidRayAiur",
     "VoidRayTaldarim": "VoidRay.VoidRayTaldarim",
     "WarPig": "MengskMarine",
     "WarpGate.TaldarimSkin": "WarpGate.GatewayTaldarim",
